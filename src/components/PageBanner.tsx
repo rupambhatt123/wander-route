@@ -2,11 +2,30 @@ import Link from "next/link";
 import websiteData from "@/data/websiteData.json";
 import { PageBannerKey } from "@/types/website";
 
-export default function PageBanner({ pageKey }: PageBannerKey) {
+interface PageBannerExtraProps {
+  middleLabel?: string;
+  middleHref?: string;
+  currentLabelOverride?: string;
+  titleOverride?: string;
+  titleHighlightOverride?: string;
+}
+
+export default function PageBanner({
+  pageKey,
+  middleLabel,
+  middleHref,
+  currentLabelOverride,
+  titleOverride,
+  titleHighlightOverride,
+}: PageBannerKey & PageBannerExtraProps) {
   const banner =
     websiteData.categories.TravelBlog.sections.PageBanners.variants
       .WanderPageBanner1;
   const page = banner.pages[pageKey];
+
+  const currentLabel = currentLabelOverride ?? page.currentLabel;
+  const title = titleOverride ?? page.title;
+  const titleHighlight = titleHighlightOverride ?? page.titleHighlight;
 
   return (
     <section className="relative overflow-hidden border-b border-teal-800/60 bg-gradient-to-r from-teal-950 via-teal-900 to-slate-900 py-14 text-white">
@@ -28,12 +47,23 @@ export default function PageBanner({ pageKey }: PageBannerKey) {
             {banner.homeLabel}
           </Link>
           <span className="text-teal-400">/</span>
-          <span className="text-orange-400">{page.currentLabel}</span>
+          {middleLabel && middleHref ? (
+            <>
+              <Link
+                href={middleHref}
+                className="transition hover:text-orange-400"
+              >
+                {middleLabel}
+              </Link>
+              <span className="text-teal-400">/</span>
+            </>
+          ) : null}
+          <span className="text-orange-400">{currentLabel}</span>
         </div>
 
         <h1 className="text-3xl font-normal tracking-tight text-white sm:text-5xl">
-          {page.title}{" "}
-          <span className="text-orange-400">{page.titleHighlight}</span>
+          {title}{" "}
+          <span className="text-orange-400">{titleHighlight}</span>
         </h1>
       </div>
     </section>

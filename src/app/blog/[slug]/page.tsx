@@ -5,7 +5,6 @@ import {
   BookOpen,
   CalendarDays,
   CheckCircle2,
-  ChevronRight,
   Clock,
   Compass,
   Lightbulb,
@@ -13,6 +12,7 @@ import {
   Route,
   Wallet,
 } from "lucide-react";
+import PageBanner from "@/components/PageBanner";
 import websiteData from "@/data/websiteData.json";
 
 export function generateStaticParams() {
@@ -85,34 +85,14 @@ export default async function BlogDetailPage({
 
   return (
     <div className="relative isolate scroll-smooth overflow-x-clip bg-gradient-to-b from-amber-50/50 via-[#FFFDF9] to-teal-50/40">
-      {/* Page Banner — sirf Home > Blog > Blog Detail breadcrumb */}
-      <header className="relative overflow-hidden border-b border-orange-100 bg-gradient-to-r from-teal-950 via-[#0d3331] to-slate-950 py-5 text-amber-50">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-orange-500/20 blur-3xl"
-        />
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-xs text-amber-100/75"
-          >
-            <Link
-              href={pageBanner.homeHref}
-              className="transition hover:text-amber-300"
-            >
-              {pageBanner.homeLabel}
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-amber-300/60" />
-            <Link href="/blog" className="transition hover:text-amber-300">
-              {pageBanner.pages.blog.currentLabel}
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-amber-300/60" />
-            <span className="font-medium text-amber-300">
-              {detail.breadcrumbCurrentLabel}
-            </span>
-          </nav>
-        </div>
-      </header>
+      <PageBanner
+        pageKey="blog"
+        middleLabel={pageBanner.pages.blog.currentLabel}
+        middleHref="/blog"
+        currentLabelOverride={detail.breadcrumbCurrentLabel}
+        titleOverride={post.title}
+        titleHighlightOverride=""
+      />
 
       <article className="py-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -136,9 +116,9 @@ export default async function BlogDetailPage({
                       <MapPin className="h-3 w-3 text-amber-300" />
                       {post.category} • {post.location}
                     </span>
-                    <h1 className="mt-1.5 text-2xl font-normal leading-tight tracking-tight sm:text-4xl">
+                    <h2 className="mt-1.5 text-2xl font-normal leading-tight tracking-tight sm:text-3xl">
                       {post.title}
-                    </h1>
+                    </h2>
                   </div>
                 </div>
 

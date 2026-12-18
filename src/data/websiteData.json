@@ -146,12 +146,12 @@
                   "currentLabel": "Destinations"
                 },
                 "blog": {
-                  "title": "International Travel",
+                  "title": " ",
                   "titleHighlight": "Blog",
                   "currentLabel": "Blog"
                 },
                 "gallery": {
-                  "title": "Travel Photo",
+                  "title": " ",
                   "titleHighlight": "Gallery",
                   "currentLabel": "Gallery"
                 },
@@ -162,7 +162,7 @@
                 },
                 "contact": {
                   "title": "Contact",
-                  "titleHighlight": "Wander Route",
+                  "titleHighlight": " ",
                   "currentLabel": "Contact"
                 },
                 "privacyPolicy": {
