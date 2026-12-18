@@ -1,0 +1,1126 @@
+{
+  "common": {
+    "siteName": "Wander Route",
+    "tagline": "FOREIGN TRAVEL BLOG",
+    "phone": "+1 000 000 000",
+    "email": "hello@xyz.com",
+    "address": "548 Market St, Suite 41200, San Francisco, CA 94104, USA",
+    "socialLinks": {
+      "youtube": "https://youtube.com",
+      "instagram": "https://instagram.com",
+      "whatsapp": "https://whatsapp.com"
+    }
+  },
+  "categories": {
+    "TravelBlog": {
+      "templateComponents": {
+        "template-1": {
+          "shared": {
+            "Topbar": "WanderTopbar1",
+            "Header": "WanderHeader1",
+            "Footer": "WanderFooter1"
+          },
+          "pages": {
+            "home": {
+              "components": [
+                { "key": "Banner", "component": "WanderBanner1" },
+                { "key": "About", "component": "WanderAbout1" },
+                { "key": "Destinations", "component": "WanderDestinations1" },
+                { "key": "WhyChooseUs", "component": "WanderWhyChooseUs1" },
+                { "key": "Blog", "component": "WanderBlog1" },
+                { "key": "FAQ", "component": "WanderFAQ1" },
+                { "key": "Testimonials", "component": "WanderTestimonials1" },
+                { "key": "Quote", "component": "WanderQuote1" }
+              ]
+            },
+            "about": {
+              "components": [
+                { "key": "About", "component": "WanderAbout1" },
+                { "key": "WhyChooseUs", "component": "WanderWhyChooseUs1" },
+                { "key": "Testimonials", "component": "WanderTestimonials1" }
+              ]
+            },
+            "destinations": {
+              "components": [
+                { "key": "Destinations", "component": "WanderDestinations1" },
+                { "key": "WhyChooseUs", "component": "WanderWhyChooseUs1" },
+                { "key": "Quote", "component": "WanderQuote1" }
+              ]
+            },
+            "blog": {
+              "components": [
+                { "key": "Blog", "component": "WanderBlog1" },
+                { "key": "Quote", "component": "WanderQuote1" }
+              ]
+            },
+            "gallery": {
+              "components": [
+                { "key": "Gallery", "component": "WanderGallery1" },
+                { "key": "Quote", "component": "WanderQuote1" }
+              ]
+            },
+            "faq": {
+              "components": [
+                { "key": "FAQ", "component": "WanderFAQ1" },
+                { "key": "Quote", "component": "WanderQuote1" }
+              ]
+            },
+            "contact": {
+              "components": [
+                { "key": "Contact", "component": "WanderContact1" }
+              ]
+            },
+            "privacyPolicy": {
+              "components": [
+                { "key": "PrivacyPolicy", "component": "WanderPrivacyPolicy1" },
+                { "key": "Contact", "component": "WanderContact1" }
+              ]
+            },
+            "thankYou": {
+              "components": [
+                { "key": "ThankYou", "component": "WanderThankYou1" }
+              ]
+            }
+          }
+        }
+      },
+      "sections": {
+        "Topbar": {
+          "variants": {
+            "WanderTopbar1": {
+              "address": "548 Market St, Suite 41200, San Francisco, CA 94104, USA",
+              "phone": "+1 000 000 000",
+              "email": "hello@xyz.com",
+              "quoteButtonText": "Plan a Trip",
+              "quoteButtonLink": "/contact"
+            }
+          }
+        },
+        "Header": {
+          "variants": {
+            "WanderHeader1": {
+              "logo": "/l.png",
+              "navLinks": [
+                { "title": "Home", "path": "/" },
+                { "title": "About", "path": "/about" },
+                {
+                  "title": "Destinations",
+                  "path": "/destinations",
+                  "children": [
+                    { "title": "Kyoto, Japan", "path": "/destinations/kyoto-japan" },
+                    { "title": "Interlaken, Switzerland", "path": "/destinations/kyoto-japan" },
+                    { "title": "Amalfi Coast, Italy", "path": "/destinations/kyoto-japan" },
+                    { "title": "Santorini, Greece", "path": "/destinations/kyoto-japan" },
+                    { "title": "Ubud, Indonesia", "path": "/destinations/kyoto-japan" },
+                    { "title": "Reykjavik, Iceland", "path": "/destinations/kyoto-japan" },
+                    { "title": "Paris, France", "path": "/destinations/kyoto-japan" },
+                    { "title": "Cappadocia, Turkey", "path": "/destinations/kyoto-japan" }
+                  ]
+                },
+                { "title": "Blog", "path": "/blog" },
+                { "title": "Gallery", "path": "/gallery" },
+                { "title": "FAQ", "path": "/faq" },
+                { "title": "Contact", "path": "/contact" }
+              ],
+              "ctaButton": {
+                "text": "Travel Guides",
+                "path": "/blog"
+              }
+            }
+          }
+        },
+        "PageBanners": {
+          "variants": {
+            "WanderPageBanner1": {
+              "homeLabel": "Home",
+              "homeHref": "/",
+              "pages": {
+                "about": {
+                  "title": "About",
+                  "titleHighlight": " ",
+                  "currentLabel": "About"
+                },
+                "destinations": {
+                  "title": " ",
+                  "titleHighlight": "Destinations",
+                  "currentLabel": "Destinations"
+                },
+                "blog": {
+                  "title": "International Travel",
+                  "titleHighlight": "Blog",
+                  "currentLabel": "Blog"
+                },
+                "gallery": {
+                  "title": "Travel Photo",
+                  "titleHighlight": "Gallery",
+                  "currentLabel": "Gallery"
+                },
+                "faq": {
+                  "title": "Frequently Asked",
+                  "titleHighlight": "Questions",
+                  "currentLabel": "FAQ"
+                },
+                "contact": {
+                  "title": "Contact",
+                  "titleHighlight": "Wander Route",
+                  "currentLabel": "Contact"
+                },
+                "privacyPolicy": {
+                  "title": "Privacy",
+                  "titleHighlight": "Policy",
+                  "currentLabel": "Privacy Policy"
+                },
+                "thankYou": {
+                  "title": "Thank",
+                  "titleHighlight": "You",
+                  "currentLabel": "Thank You"
+                }
+              }
+            }
+          }
+        },
+        "Banner": {
+          "variants": {
+            "WanderBanner1": {
+              "badge": "INTERNATIONAL TRAVEL JOURNAL",
+              "titleLine1": "Explore Scenic",
+              "titleHighlight": "Foreign Routes",
+              "titleLine2": "& Honest Guides",
+              "description": " ",
+              "backgroundImage": "/s1.webp",
+              "buttons": [
+                { "label": "READ STORIES", "href": "/blog" },
+                { "label": "EXPLORE DESTINATIONS", "href": "/destinations" }
+              ]
+            }
+          }
+        },
+        "About": {
+          "variants": {
+            "WanderAbout1": {
+              "badge": "About Us",
+              "title": "Thoughtful Travel Across",
+              "titleHighlight": "Global Horizons",
+              "subtitle": "Practical route notes, unhurried city walks, and transparent trip budgets.",
+              "description": "Every guide on Wander Route comes from real transit schedules, local food stops, and seasonal weather notes so you can plan international trips with confidence.",
+              "highlights": [
+                "Verified transit & rail/ferry route breakdowns",
+                "Real daily cost estimates in local & USD terms",
+                "Quiet viewpoints and neighborhood walks beyond tourist traps"
+              ],
+              "image": "/p3.webp",
+              "experienceYears": "8+ Countries",
+              "experienceLabel": "Featured Regions"
+            }
+          }
+        },
+        "Destinations": {
+          "variants": {
+            "WanderDestinations1": {
+              "badge": "OUR DESTINATIONS",
+              "title": "Signature International",
+              "titleHighlight": "Destinations",
+              "description": "Browse 8 handpicked international destinations with seasonal tips, currencies, and daily budgets.",
+              "cardCtaText": "Explore Guide →",
+              "backLinkText": "← All Foreign Destinations",
+              "detailPage": {
+                "bannerSuffix": "Guide",
+                "statsLabels": {
+                  "bestSeason": "Best Season",
+                  "dailyBudget": "Daily Budget",
+                  "currency": "Currency"
+                },
+                "highlightsSection": {
+                  "titlePrefix": "Key Highlights in"
+                },
+                "itinerarySection": {
+                  "titlePrefix": "Suggested",
+                  "titleHighlight": "3-Day Route"
+                },
+                "budgetSection": {
+                  "title": "Estimated Daily Budget"
+                },
+                "staySection": {
+                  "title": "Best Areas to Stay"
+                },
+                "gettingAroundSection": {
+                  "title": "Getting Around"
+                },
+                "localFoodSection": {
+                  "title": "Local Food Notes"
+                },
+                "packingSection": {
+                  "title": "Quick Packing List"
+                },
+                "travelTipsSection": {
+                  "title": "Practical Travel Tips"
+                },
+                "relatedSection": {
+                  "titlePrefix": "Travel Stories From"
+                },
+                "sidebar": {
+                  "jumpHeading": "On This Guide",
+                  "jumpLinks": [
+                    { "label": "Overview", "href": "#overview" },
+                    { "label": "Highlights", "href": "#highlights" },
+                    { "label": "3-Day Plan", "href": "#itinerary" },
+                    { "label": "Budget Split", "href": "#budget" },
+                    { "label": "Where to Stay", "href": "#stay" },
+                    { "label": "Getting Around", "href": "#getting-around" },
+                    { "label": "Packing & Tips", "href": "#tips" },
+                    { "label": "Travel Stories", "href": "#stories" }
+                  ],
+                  "snapshotHeading": "Trip Snapshot",
+                  "snapshotLabels": {
+                    "region": "Region",
+                    "bestSeason": "Best Season",
+                    "dailyBudget": "Daily Budget",
+                    "currency": "Currency"
+                  },
+                  "cta": {
+                    "badge": "Need Route Help?",
+                    "titlePrefix": "Planning a custom",
+                    "titleSuffix": "itinerary?",
+                    "description": "Ask about rail passes, seasonal pacing, or budget tweaks for your dates.",
+                    "buttonText": "Ask Our Editorial Desk"
+                  }
+                }
+              },
+              "items": [
+                {
+                  "slug": "kyoto-japan",
+                  "name": "Kyoto, Japan",
+                  "country": "Japan",
+                  "region": "Asia",
+                  "bestSeason": "Mar–May & Oct–Nov",
+                  "currency": "JPY (¥)",
+                  "dailyBudget": "$95–$130/day",
+                  "image": "/japan.webp",
+                  "summary": "Early-morning shrine walks, bamboo paths, and traditional tea houses.",
+                  "overview": "Kyoto blends centuries-old wooden alleys in Higashiyama with peaceful river walks in Arashiyama. Starting early lets you enjoy iconic shrines before crowds arrive, while side streets offer quiet ramen counters, matcha houses, and lantern-lit canals by evening.",
+                  "highlights": [
+                    "Dawn walk through Fushimi Inari torii gates",
+                    "Arashiyama bamboo grove & Katsura riverside",
+                    "Matcha tea houses in Uji and Gion backstreets",
+                    "Kiyomizu-dera wooden stage & Ninenzaka steps",
+                    "Evening stroll along Pontocho Alley & Kamogawa River",
+                    "Golden Pavilion (Kinkaku-ji) morning reflections"
+                  ],
+                  "quickJumpLinks": [
+                    { "label": "Overview", "href": "#overview" },
+                    { "label": "Highlights", "href": "#highlights" },
+                    { "label": "3-Day Plan", "href": "#itinerary" },
+                    { "label": "Budget Split", "href": "#budget" },
+                    { "label": "Where to Stay", "href": "#stay" },
+                    { "label": "Getting Around", "href": "#getting-around" },
+                    { "label": "Packing & Tips", "href": "#tips" },
+                    { "label": "Travel Stories", "href": "#stories" }
+                  ],
+                  "itinerary": [
+                    {
+                      "day": "Day 1",
+                      "title": "Shrines & Old Streets",
+                      "details": "Sunrise at Fushimi Inari, afternoon stroll through Kiyomizu-dera and Ninenzaka lanes, and evening tea in Gion."
+                    },
+                    {
+                      "day": "Day 2",
+                      "title": "Bamboo & River Trails",
+                      "details": "Morning walk in Arashiyama bamboo grove, lunch by Katsura River, and golden-hour views near Kinkaku-ji."
+                    },
+                    {
+                      "day": "Day 3",
+                      "title": "Matcha & Local Markets",
+                      "details": "Breakfast at Nishiki Market, half-day rail trip to Uji for tea tasting, and relaxed river walk wrap-up."
+                    }
+                  ],
+                  "budgetBreakdown": [
+                    { "item": "Stay (Boutique / Business Hotel)", "cost": "$55–$75 / night" },
+                    { "item": "Local Transit (IC Card + JR)", "cost": "$8–$12 / day" },
+                    { "item": "Food (Ramen, Matcha, Markets)", "cost": "$25–$35 / day" },
+                    { "item": "Shrine & Garden Entries", "cost": "$7–$12 / day" }
+                  ],
+                  "whereToStay": [
+                    {
+                      "area": "Kyoto Station",
+                      "bestFor": "First-timers & day trips",
+                      "note": "Fastest access to Shinkansen, Nara, Uji, and airport rail links."
+                    },
+                    {
+                      "area": "Kawaramachi / Gion",
+                      "bestFor": "Cafes & night walks",
+                      "note": "Walkable to Nishiki Market, Kamogawa River, and historic alleys."
+                    },
+                    {
+                      "area": "Arashiyama",
+                      "bestFor": "Quiet mornings",
+                      "note": "Peaceful riverside stays close to bamboo paths and mountain views."
+                    }
+                  ],
+                  "gettingAround": [
+                    "ICOCA / Suica IC card for buses, subways, and convenience stores",
+                    "JR lines for regional stops like Nara, Fushimi Inari & Uji",
+                    "Morning buses fill up fast—use subway + walking where possible",
+                    "Comfortable walking shoes for gravel shrine paths & stone steps"
+                  ],
+                  "localFood": [
+                    "Stone-ground Uji matcha parfaits & soft serve",
+                    "Warm yuba (tofu skin) lunch sets near Kiyomizu-dera",
+                    "Hand-cut soba & yuzu ramen in quiet side alleys",
+                    "Nishiki Market skewers, sesame mochi & roasted tea"
+                  ],
+                  "packingTips": [
+                    "Compact coin pouch (small shrines & buses still prefer cash)",
+                    "Slip-on socks for temple interiors where shoes come off",
+                    "Light rain jacket or foldable umbrella for sudden showers",
+                    "Power bank for offline maps & transit timings"
+                  ],
+                  "travelTips": [
+                    "Visit Fushimi Inari and Arashiyama before 7:30 AM for calm photos.",
+                    "Reserve Shinkansen seat E (Tokyo → Kyoto) for possible Mt. Fuji views.",
+                    "Keep voices low in Gion residential lanes and follow photo-zone signs."
+                  ]
+                },
+                {
+                  "slug": "interlaken-switzerland",
+                  "name": "Interlaken, Switzerland",
+                  "country": "Switzerland",
+                  "region": "Europe",
+                  "bestSeason": "Jun–Sep & Dec–Feb",
+                  "currency": "CHF",
+                  "dailyBudget": "$160–$220/day",
+                  "image": "/p3.webp",
+                  "summary": "Alpine valleys, mountain trains, and turquoise glacial lakes."
+                },
+                {
+                  "slug": "amalfi-coast-italy",
+                  "name": "Amalfi Coast, Italy",
+                  "country": "Italy",
+                  "region": "Europe",
+                  "bestSeason": "May–Jun & Sep–Oct",
+                  "currency": "EUR (€)",
+                  "dailyBudget": "$140–$190/day",
+                  "image": "/italy.jpg",
+                  "summary": "Cliffside coastal ferries, lemon groves, and pastel villages."
+                },
+                {
+                  "slug": "santorini-greece",
+                  "name": "Santorini, Greece",
+                  "country": "Greece",
+                  "region": "Island Escapes",
+                  "bestSeason": "Apr–Jun & Sep–Oct",
+                  "currency": "EUR (€)",
+                  "dailyBudget": "$130–$180/day",
+                  "image": "/greece.webp",
+                  "summary": "Caldera cliff trails, Aegean views, and golden hour overlooks."
+                },
+                {
+                  "slug": "ubud-bali",
+                  "name": "Ubud & Nusa Penida, Indonesia",
+                  "country": "Indonesia",
+                  "region": "Asia",
+                  "bestSeason": "Apr–Oct",
+                  "currency": "IDR (Rp)",
+                  "dailyBudget": "$55–$85/day",
+                  "image": "/s3.webp",
+                  "summary": "Rice terraces, tropical forest trails, and dramatic island cliffs."
+                },
+                {
+                  "slug": "reykjavik-iceland",
+                  "name": "Reykjavik & South Coast, Iceland",
+                  "country": "Iceland",
+                  "region": "Europe",
+                  "bestSeason": "Sep–Mar & Jun–Aug",
+                  "currency": "ISK",
+                  "dailyBudget": "$170–$230/day",
+                  "image": "/s1.webp",
+                  "summary": "Waterfalls, black sand beaches, geothermal baths, and northern skies."
+                },
+                {
+                  "slug": "paris-france",
+                  "name": "Paris, France",
+                  "country": "France",
+                  "region": "Europe",
+                  "bestSeason": "Apr–Jun & Sep–Nov",
+                  "currency": "EUR (€)",
+                  "dailyBudget": "$135–$185/day",
+                  "image": "/d3.webp",
+                  "summary": "Riverside bookstalls, bakery mornings, and neighborhood walks."
+                },
+                {
+                  "slug": "cappadocia-turkey",
+                  "name": "Cappadocia, Turkey",
+                  "country": "Turkey",
+                  "region": "Asia",
+                  "bestSeason": "Apr–Jun & Sep–Oct",
+                  "currency": "TRY (₺)",
+                  "dailyBudget": "$75–$115/day",
+                  "image": "/p3.webp",
+                  "summary": "Sunrise balloons, rock-cut valleys, and cave stay viewpoints."
+                }
+              ]
+            }
+          }
+        },
+        "WhyChooseUs": {
+          "variants": {
+            "WanderWhyChooseUs1": {
+              "badge": "WHY READ WANDER ROUTE",
+              "title": "Built for Stress-Free",
+              "titleHighlight": "International Planning",
+              "description": "No generic copy-paste lists—just clear routes, honest trade-offs, and realistic timing.",
+              "image": "/p1.webp",
+              "features": [
+                {
+                  "id": 1,
+                  "title": "Real Transit & Rail Notes",
+                  "description": "Practical tips on trains, ferries, passes, and arrival buffers.",
+                  "icon": "compass"
+                },
+                {
+                  "id": 2,
+                  "title": "Honest Daily Budgets",
+                  "description": "Clear cost ranges for food, stays, and local movement.",
+                  "icon": "wallet"
+                },
+                {
+                  "id": 3,
+                  "title": "Balanced Itineraries",
+                  "description": "Paced routes that leave room for slow walks and weather shifts.",
+                  "icon": "map"
+                },
+                {
+                  "id": 4,
+                  "title": "Seasonal Timing Advice",
+                  "description": "Know when crowds peak and when shoulder months shine.",
+                  "icon": "sun"
+                }
+              ]
+            }
+          }
+        },
+        "Gallery": {
+          "variants": {
+            "WanderGallery1": {
+              "badge": "OUR GALLERY",
+              "title": "Frames From",
+              "titleHighlight": "Foreign Trails",
+              "description": "Snapshots from mountains, coastlines, historic streets, and morning markets.",
+              "items": [
+                {
+                  "id": 1,
+                  "title": "Kyoto Shrine Morning",
+                  "location": "Japan",
+                  "image": "/d3.webp"
+                },
+                {
+                  "id": 2,
+                  "title": "Alpine Rail Valley",
+                  "location": "Switzerland",
+                  "image": "/italy.jpg"
+                },
+                {
+                  "id": 3,
+                  "title": "Amalfi Cliffside View",
+                  "location": "Italy",
+                  "image": "/greece.webp"
+                },
+                {
+                  "id": 4,
+                  "title": "Santorini Caldera Ridge",
+                  "location": "Greece",
+                  "image": "/japan.webp"
+                },
+                {
+                  "id": 5,
+                  "title": "Ubud Emerald Terraces",
+                  "location": "Indonesia",
+                  "image": "/japan1.webp"
+                },
+                {
+                  "id": 6,
+                  "title": "Cappadocia Dawn Skies",
+                  "location": "Turkey",
+                  "image": "/turkey.webp"
+                }
+              ]
+            }
+          }
+        },
+        "Blog": {
+          "variants": {
+            "WanderBlog1": {
+              "badge": "LATEST TRAVEL BLOGS",
+              "title": "International Guides &",
+              "titleHighlight": "Field Notes",
+              "description": "Step-by-step itineraries, rail tips, and food trails from across the globe.",
+              "backLinkText": "← Back to All Stories",
+              "detailPage": {
+                "breadcrumbCurrentLabel": "Blog Detail",
+                "metaLabels": {
+                  "bestTime": "Best Time",
+                  "budget": "Approx Budget",
+                  "transport": "Transit / Route"
+                },
+                "storySection": {
+                  "titlePrefix": "Field Notes &",
+                  "titleHighlight": "Walkthrough"
+                },
+                "takeawaysSection": {
+                  "titlePrefix": "Key Takeaways for"
+                },
+                "tipsSection": {
+                  "title": "Practical Route Advice"
+                },
+                "relatedSection": {
+                  "titlePrefix": "More Stories From",
+                  "titleHighlight": "Wander Route"
+                },
+                "sidebar": {
+                  "jumpHeading": "On This Article",
+                  "jumpLinks": [
+                    { "label": "Overview", "href": "#overview" },
+                    { "label": "Story Notes", "href": "#story" },
+                    { "label": "Key Takeaways", "href": "#takeaways" },
+                    { "label": "Field Tips", "href": "#tips" },
+                    { "label": "More Stories", "href": "#more-stories" }
+                  ],
+                  "snapshotHeading": "Guide Snapshot",
+                  "snapshotLabels": {
+                    "category": "Category",
+                    "location": "Location",
+                    "bestTime": "Best Time",
+                    "budget": "Budget"
+                  },
+                  "cta": {
+                    "badge": "Destination Hub",
+                    "titlePrefix": "Explore the full",
+                    "titleSuffix": "guide",
+                    "description": "Check 3-day routes, stay areas, currencies, and food notes in one place.",
+                    "buttonText": "Explore Full Destination Guide"
+                  }
+                }
+              },
+              "posts": [
+                {
+                  "id": 1,
+                  "slug": "kyoto-early-morning-temple-route",
+                  "category": "Asia",
+                  "destinationSlug": "kyoto-japan",
+                  "location": "Kyoto, Japan",
+                  "readTime": " ",
+                  "date": "Dec 08, 2026",
+                  "bestTime": "5:45 AM – 8:30 AM",
+                  "budget": "$35/day (Transit + Food)",
+                  "transport": "JR Nara Line & Hankyu Railway",
+                  "title": "Walking Kyoto Before 7 AM: Fushimi Inari to Arashiyama",
+                  "summary": "How starting at dawn lets you experience Kyoto's iconic torii gates and bamboo paths in calm light.",
+                  "image": "/japan1.webp",
+                  "content": [
+                    "By 9 AM, Kyoto's famous pathways fill up quickly, so arriving just after sunrise changes the entire atmosphere.",
+                    "Begin at Fushimi Inari Taisha when morning light filters through the vermilion gates, then ride a local train toward Arashiyama.",
+                    "Finish with warm matcha and noodles at a quiet side street away from the main station crowd.",
+                    "Add a short riverside walk near Katsura Bridge before heading back toward central Kyoto for coffee."
+                  ],
+                  "keyTakeaways": [
+                    "Start at Fushimi Inari before 5:45 AM for quiet torii-gate photos",
+                    "Use ICOCA / Suica for quick JR Nara & Hankyu transfers",
+                    "Budget around $35/day for rail passes, matcha, and warm noodles",
+                    "Wrap up Arashiyama before tour buses peak at 10 AM"
+                  ],
+                  "proTips": [
+                    { "title": "Buffer Transfers", "description": "Allow 15 minutes between local train lines and shrine exits." },
+                    { "title": "Coin Pouch Ready", "description": "Small tea stalls and omamori counters still favor cash." },
+                    { "title": "Quiet Backstreets", "description": "Step two blocks off the main promenade for calmer seating." }
+                  ]
+                },
+                {
+                  "id": 2,
+                  "slug": "swiss-alps-scenic-train-itinerary",
+                  "category": "Europe",
+                  "destinationSlug": "interlaken-switzerland",
+                  "location": "Interlaken, Switzerland",
+                  "readTime": "7 min read",
+                  "date": "Nov 29, 2026",
+                  "bestTime": "June to September",
+                  "budget": "$180/day with Travel Pass",
+                  "transport": "SBB Regional Trains & Gondolas",
+                  "title": "5 Days in the Swiss Alps Without Renting a Car",
+                  "summary": "A practical route using regional trains, mountain gondolas, and lake ferries.",
+                  "image": "/p3.webp",
+                  "content": [
+                    "Switzerland's trains link cliffside villages and valley stations reliably even when mountain clouds roll in.",
+                    "Stay near Interlaken Ost for smooth connections to Lake Brienz boats and Lauterbrunnen valley walks.",
+                    "Keep a flexible afternoon slot for valley bakeries or lakeside promenades if ridge fog settles early."
+                  ],
+                  "keyTakeaways": [
+                    "Base yourself near Interlaken Ost for direct valley & boat links",
+                    "Check SBB live connections before mountain weather shifts",
+                    "Keep a flexible rain-day plan for museums or lakeside towns",
+                    "Carry refillable bottles and layered windproof shells"
+                  ],
+                  "proTips": [
+                    { "title": "Seat by Window", "description": "Board early on panoramic lines for unobstructed valley views." },
+                    { "title": "Valley First", "description": "Do Lauterbrunnen walks on clear mornings before clouds build." },
+                    { "title": "Pack Snacks", "description": "Buy picnic supplies at station grocers to trim dining costs." }
+                  ]
+                },
+                {
+                  "id": 3,
+                  "slug": "amalfi-coast-ferry-hopping-guide",
+                  "category": "Europe",
+                  "destinationSlug": "amalfi-coast-italy",
+                  "location": "Amalfi Coast, Italy",
+                  "readTime": "5 min read",
+                  "date": "Nov 18, 2026",
+                  "bestTime": "May or September",
+                  "budget": "$150/day",
+                  "transport": "Travelmar Coastal Ferries",
+                  "title": "Ferry Hopping Along the Amalfi Coast: Positano to Ravello",
+                  "summary": "Trade crowded coastal switchbacks for scenic sea ferries between cliff towns.",
+                  "image": "/italy.jpg",
+                  "content": [
+                    "Approaching coastal towns by ferry gives clear views of terraced hillsides and harbors.",
+                    "Check ferry schedules early in the morning and pair sea crossings with a short uphill bus ride to Ravello.",
+                    "Save lemon granita and quiet harbor benches for the late-afternoon cooldown."
+                  ],
+                  "keyTakeaways": [
+                    "Use Travelmar ferries to skip slow cliffside traffic jams",
+                    "Confirm last return sailings before sunset dinners",
+                    "Pair coastal boats with short buses for hilltop Ravello",
+                    "Wear grip soles on steep stone stairways"
+                  ],
+                  "proTips": [
+                    { "title": "Queue Early", "description": "Arrive at piers 20 minutes ahead during peak ferry hours." },
+                    { "title": "Sun Protection", "description": "Open upper decks get strong glare even in shoulder months." },
+                    { "title": "Light Bags", "description": "Avoid oversized rollers on narrow dock gangways." }
+                  ]
+                },
+                {
+                  "id": 4,
+                  "slug": "santorini-fira-to-oia-sunset-hike",
+                  "category": "Island Escapes",
+                  "destinationSlug": "santorini-greece",
+                  "location": "Santorini, Greece",
+                  "readTime": "5 min read",
+                  "date": "Nov 05, 2026",
+                  "bestTime": "Late Afternoon (3:30 PM)",
+                  "budget": "$140/day",
+                  "transport": "On foot + KTEL local bus",
+                  "title": "Hiking the Caldera Trail from Fira to Oia in Santorini",
+                  "summary": "Route pacing, water stops, and quieter viewpoints along the volcanic rim.",
+                  "image": "/greece.webp",
+                  "content": [
+                    "Start the coastal trail in the late afternoon so the sun softens over the caldera.",
+                    "Carry plenty of water and take a local bus back after sunset instead of walking back in the dark.",
+                    "Stop in Imerovigli for calmer rim angles before the final stretch toward Oia."
+                  ],
+                  "keyTakeaways": [
+                    "Begin the caldera trail around 3:30 PM for softer light",
+                    "Carry at least 1.5L water—shade is limited mid-route",
+                    "Take a KTEL bus back after dark instead of walking",
+                    "Pause in Imerovigli for less crowded rim angles"
+                  ],
+                  "proTips": [
+                    { "title": "Footwear Matters", "description": "Uneven volcanic rock demands sturdy walking shoes." },
+                    { "title": "Skip Peak Oia Crush", "description": "Watch dusk slightly south of the castle ruins." },
+                    { "title": "Cash for Buses", "description": "Keep small euro notes handy for local transit stops." }
+                  ]
+                },
+                {
+                  "id": 5,
+                  "slug": "ubud-bali-slow-travel-budget-guide",
+                  "category": "Asia",
+                  "destinationSlug": "ubud-bali",
+                  "location": "Ubud, Indonesia",
+                  "readTime": "6 min read",
+                  "date": "Oct 22, 2026",
+                  "bestTime": "May to September",
+                  "budget": "$65/day all-inclusive",
+                  "transport": "Scooter & Sanur fast boat",
+                  "title": "7 Days in Ubud & Nusa Penida on a Smart Budget",
+                  "summary": "Balancing forested morning walks, local warungs, and island boat transfers.",
+                  "image": "/s3.webp",
+                  "content": [
+                    "Walk Campuhan Ridge early in the morning before tropical humidity peaks.",
+                    "Book early morning fast boats to Nusa Penida and hire a local driver for steep coastal roads.",
+                    "Balance busy cliff viewpoints with slow lunches at family-run warungs."
+                  ],
+                  "keyTakeaways": [
+                    "Walk Campuhan Ridge early before tropical humidity rises",
+                    "Eat at neighborhood warungs for balanced $65/day pacing",
+                    "Book early Sanur fast boats for smoother sea crossings",
+                    "Group south/east Nusa Penida stops to save transit hours"
+                  ],
+                  "proTips": [
+                    { "title": "Local Drivers", "description": "Hire experienced drivers on steep, narrow island roads." },
+                    { "title": "Dry Bag Ready", "description": "Protect phones and cameras during wet beach landings." },
+                    { "title": "Buffer Return Boats", "description": "Avoid tight same-evening flight connections after crossings." }
+                  ]
+                },
+                {
+                  "id": 6,
+                  "slug": "cappadocia-sunrise-balloons-and-valleys",
+                  "category": "Asia",
+                  "destinationSlug": "cappadocia-turkey",
+                  "location": "Cappadocia, Turkey",
+                  "readTime": "6 min read",
+                  "date": "Sep 14, 2026",
+                  "bestTime": "May & September",
+                  "budget": "$90/day",
+                  "transport": "Airport shuttle & walking trails",
+                  "title": "Sunrise Over Goreme: Planning Your Cappadocia Balloon Morning",
+                  "summary": "Backup-day planning, warm layers, and sunset hikes across Rose Valley.",
+                  "image": "/turkey.webp",
+                  "content": [
+                    "Schedule your balloon flight on the first morning of your stay in case wind shifts cancel flights.",
+                    "Spend late afternoons walking through Goreme's rock valleys when the stone turns warm gold.",
+                    "Finish the day near Uchisar for panoramic valley views without crowds."
+                  ],
+                  "keyTakeaways": [
+                    "Book balloon flights for morning one to keep weather backups",
+                    "Layer fleece and gloves—dawn temperatures drop sharply",
+                    "Hike Rose Valley in late afternoon for warm rock tones",
+                    "Verify pickup times directly with your stay the night before"
+                  ],
+                  "proTips": [
+                    { "title": "Flexible Dates", "description": "Keep at least two extra mornings in Goreme if possible." },
+                    { "title": "Trail Markers", "description": "Download offline valley maps before entering canyons." },
+                    { "title": "Rooftop Timing", "description": "Check wind advisories before planning sunrise shoots." }
+                  ]
+                },
+                {
+                  "id": 7,
+                  "slug": "iceland-south-coast-road-trip-notes",
+                  "category": "Europe",
+                  "destinationSlug": "reykjavik-iceland",
+                  "location": "Reykjavik, Iceland",
+                  "readTime": "8 min read",
+                  "date": "Sep 04, 2026",
+                  "bestTime": "October to March",
+                  "budget": "$195/day",
+                  "transport": "4x4 Rental Car on Route 1",
+                  "title": "Chasing Waterfalls & Aurora on Iceland's South Coast",
+                  "summary": "A 4-day driving breakdown from Reykjavik to Vik with winter safety tips.",
+                  "image": "/s1.webp",
+                  "content": [
+                    "Iceland's Route 1 makes road-tripping straightforward, with Seljalandsfoss and Skogafoss right off the main highway.",
+                    "Check aurora forecast maps nightly and step away from town lights around Vik for clear sky viewing.",
+                    "Keep daylight hours in mind during winter so long drives stay relaxed."
+                  ],
+                  "keyTakeaways": [
+                    "Monitor Vedur road and weather alerts before every drive",
+                    "Hit Seljalandsfoss and Skogafoss early to beat tour coaches",
+                    "Respect barrier ropes near Reynisfjara sneaker waves",
+                    "Plan 2–3 nights near Vik for multiple aurora chances"
+                  ],
+                  "proTips": [
+                    { "title": "Waterproof Gear", "description": "Spray near waterfalls soaks shells within minutes." },
+                    { "title": "Fuel Up Early", "description": "Refill tanks before long rural stretches along Route 1." },
+                    { "title": "Dark-Sky Spots", "description": "Drive 10 minutes outside town lights for clearer skies." }
+                  ]
+                },
+                {
+                  "id": 8,
+                  "slug": "paris-neighborhood-cafes-and-walks",
+                  "category": "Food & Culture",
+                  "destinationSlug": "paris-france",
+                  "location": "Paris, France",
+                  "readTime": "5 min read",
+                  "date": "Aug 24, 2026",
+                  "bestTime": "April–May & October",
+                  "budget": "$145/day",
+                  "transport": "Paris Metro & Walking",
+                  "title": "A Slow Weekend in Paris: Le Marais, Canal Saint-Martin & Montmartre",
+                  "summary": "Skipping rushed museum marathons for riverside bookstalls and bakeries.",
+                  "image": "/d3.webp",
+                  "content": [
+                    "Paris is best explored on foot, wandering from Place des Vosges to the tree-lined bridges of Canal Saint-Martin.",
+                    "Pick up fresh baguettes, fruit, and pastries from neighborhood boulangeries for a relaxed picnic in Jardin du Luxembourg.",
+                    "Wrap up evenings along the Seine embankment away from crowded ticket queues."
+                  ],
+                  "keyTakeaways": [
+                    "Group Le Marais, Canal Saint-Martin, and Montmartre by day",
+                    "Buy bakery picnics for relaxed afternoons in parks",
+                    "Use Metro lines for cross-city hops and walk local loops",
+                    "Reserve popular bistros a few days ahead"
+                  ],
+                  "proTips": [
+                    { "title": "Counter Seating", "description": "Morning espresso at the bar is often faster and cheaper." },
+                    { "title": "Validate Tickets", "description": "Keep transit passes accessible until exiting gates." },
+                    { "title": "Evening Strolls", "description": "Walk the Seine bridges after dinner for quieter views." }
+                  ]
+                },
+                {
+                  "id": 9,
+                  "slug": "tokyo-to-kyoto-shinkansen-rail-tips",
+                  "category": "Budget Guides",
+                  "destinationSlug": "kyoto-japan",
+                  "location": "Tokyo & Kyoto, Japan",
+                  "readTime": "4 min read",
+                  "date": "Aug 12, 2026",
+                  "bestTime": "Year-round",
+                  "budget": "$95 one-way ticket",
+                  "transport": "Tokaido Shinkansen",
+                  "title": "First-Timer's Guide to Japan's Shinkansen Bullet Trains",
+                  "summary": "Seat reservations, luggage rules, and how to spot Mount Fuji from the window.",
+                  "image": "/japan.webp",
+                  "content": [
+                    "Choose Seat E on the right side when traveling from Tokyo to Kyoto for clear views of Mount Fuji on sunny mornings.",
+                    "Grab an ekiben bento box at Tokyo Station 15 minutes before departure for a classic Japanese rail experience.",
+                    "Check oversized baggage rules before boarding so luggage racks stay stress-free."
+                  ],
+                  "keyTakeaways": [
+                    "Pick Seat E on the right for potential Mt. Fuji views",
+                    "Reserve oversized baggage seats in advance if needed",
+                    "Buy ekiben boxes at Tokyo Station before boarding",
+                    "Check Nozomi vs Hikari rules if using regional passes"
+                  ],
+                  "proTips": [
+                    { "title": "Platform Signs", "description": "Match car numbers to painted floor markers before doors open." },
+                    { "title": "Clear Skies Win", "description": "Morning departures usually offer the cleanest mountain visibility." },
+                    { "title": "Quick Boarding", "description": "Keep platform tickets and IC cards separate in pockets." }
+                  ]
+                },
+                {
+                  "id": 10,
+                  "slug": "italian-street-food-naples-to-amalfi",
+                  "category": "Food & Culture",
+                  "destinationSlug": "amalfi-coast-italy",
+                  "location": "Naples & Sorrento, Italy",
+                  "readTime": "5 min read",
+                  "date": "Jul 29, 2026",
+                  "bestTime": "Spring & Early Autumn",
+                  "budget": "$40/day on food",
+                  "transport": "Circumvesuviana Train",
+                  "title": "What to Eat Between Naples and the Amalfi Coast",
+                  "summary": "Wood-fired pizza, fried seafood cones, and handmade lemon gelato stops.",
+                  "image": "/italy.jpg",
+                  "content": [
+                    "Start your coastal journey in Naples with an authentic Margherita pizza before heading south toward Sorrento.",
+                    "Along the coast, look for small family-run pastry shops serving freshly filled sfogliatella and lemon delizia.",
+                    "Pair midday coastal walks with shaded espresso breaks in small piazzas."
+                  ],
+                  "keyTakeaways": [
+                    "Start in Naples for classic wood-fired pizza before coast hops",
+                    "Watch belongings closely on crowded Circumvesuviana trains",
+                    "Sample lemon pastries and gelato in smaller side lanes",
+                    "Keep $40/day aside for casual tastings and espresso"
+                  ],
+                  "proTips": [
+                    { "title": "Eat Warm", "description": "Order fried seafood cones fresh from the fryer." },
+                    { "title": "Siesta Hours", "description": "Plan cafe stops if shops pause mid-afternoon." },
+                    { "title": "Ask Local Menus", "description": "Check daily specials written on chalkboards." }
+                  ]
+                },
+                {
+                  "id": 11,
+                  "slug": "nusa-penida-day-trip-checklist",
+                  "category": "Island Escapes",
+                  "destinationSlug": "ubud-bali",
+                  "location": "Nusa Penida, Indonesia",
+                  "readTime": "5 min read",
+                  "date": "Jul 14, 2026",
+                  "bestTime": "April to October",
+                  "budget": "$60/day",
+                  "transport": "Fast Boat + Private Driver",
+                  "title": "Nusa Penida Day Trip vs Overnight Stay: Which Is Better?",
+                  "summary": "Comparing road conditions, ferry timings, and hidden beaches.",
+                  "image": "/p1.webp",
+                  "content": [
+                    "Staying one night on Nusa Penida lets you reach Kelingking Cliff at 7 AM before day-trip boats arrive from mainland Bali.",
+                    "Hire a local driver rather than riding a scooter if you are unfamiliar with steep, narrow island roads.",
+                    "Keep beach stops realistic so rough roads do not eat up your whole afternoon."
+                  ],
+                  "keyTakeaways": [
+                    "An overnight stay unlocks 7 AM Kelingking viewpoints",
+                    "Factor rough transfer roads into realistic stop counts",
+                    "Carry cash for harbor fees, parking, and warungs",
+                    "Pack reef-safe sunscreen and sturdy sandals"
+                  ],
+                  "proTips": [
+                    { "title": "Driver Over Scooter", "description": "Choose a local driver unless experienced on steep slopes." },
+                    { "title": "Early Harbor Check-In", "description": "Confirm boat quay updates before leaving Ubud." },
+                    { "title": "Hydrate Often", "description": "Bring extra water for exposed cliff viewpoints." }
+                  ]
+                },
+                {
+                  "id": 12,
+                  "slug": "packing-carry-on-only-for-two-weeks-europe",
+                  "category": "Budget Guides",
+                  "destinationSlug": "paris-france",
+                  "location": "Europe Multi-Country",
+                  "readTime": "5 min read",
+                  "date": "Jun 30, 2026",
+                  "bestTime": "All seasons",
+                  "budget": "Saves $80–$120 baggage fees",
+                  "transport": "Trains & Cobblestones",
+                  "title": "How I Pack a Single Carry-On for 2 Weeks Across Europe",
+                  "summary": "A practical capsule wardrobe and tech checklist for train travel.",
+                  "image": "/d3.webp",
+                  "content": [
+                    "European train stations and historic hotels often have stairs rather than elevators, making a light 40L backpack essential.",
+                    "Stick to neutral layers, one waterproof shell, and two pairs of broken-in walking shoes.",
+                    "Plan one mid-trip laundry stop so you never overpack basics."
+                  ],
+                  "keyTakeaways": [
+                    "A 35–40L pack avoids stair struggles at historic stations",
+                    "Stick to 3–4 neutral layers that mix across climates",
+                    "Save $80–$120 by skipping checked-bag budget fares",
+                    "Use compression cubes to separate laundry quickly"
+                  ],
+                  "proTips": [
+                    { "title": "Wear Bulky Items", "description": "Travel in boots and outer layers to free pack space." },
+                    { "title": "One Universal Adapter", "description": "Keep charging cables in a single front pouch." },
+                    { "title": "Check Airline Limits", "description": "Verify carry-on weight rules on regional carriers." }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "FAQ": {
+          "variants": {
+            "WanderFAQ1": {
+              "badge": "TRAVEL FAQ",
+              "title": "Frequently Asked",
+              "titleHighlight": "Questions",
+              "description": "Quick answers about itineraries, budgets, and planning international trips.",
+              "sidebarImage": "/japan1.webp",
+              "items": [
+                {
+                  "question": "How are the daily budgets on Wander Route calculated?",
+                  "answer": "Estimates cover mid-range stays, local transit or passes, daily meals, and typical entry fees—excluding international flights."
+                },
+                {
+                  "question": "Are these guides better for solo travelers, couples, or small groups?",
+                  "answer": "All itineraries are written with flexible pacing that works well for solo travelers, couples, and friends."
+                },
+                {
+                  "question": "Can I suggest a foreign destination or city guide?",
+                  "answer": "Yes! Use the contact page to share destinations or route topics you want covered next."
+                }
+              ]
+            }
+          }
+        },
+        "Testimonials": {
+          "variants": {
+            "WanderTestimonials1": {
+              "badge": "OUR TESTIMONIALS",
+              "title": "What Fellow",
+              "titleHighlight": "Travelers Say",
+              "items": [
+                {
+                  "id": 1,
+                  "name": "Nandini Rao",
+                  "role": "Solo Traveler",
+                  "review": "The early-morning Kyoto and rail tips saved hours of crowd waiting and made transfers effortless.",
+                  "rating": 5
+                },
+                {
+                  "id": 2,
+                  "name": "Siddharth Malhotra",
+                  "role": "Weekend & Rail Explorer",
+                  "review": "Realistic budget numbers and clean train breakdowns without fluff. Super helpful for planning Europe.",
+                  "rating": 5
+                },
+                {
+                  "id": 3,
+                  "name": "Tanya Deshmukh",
+                  "role": "Coastal & Island Traveler",
+                  "review": "Loved the ferry and hike pacing notes for coastal trips—practical, calm, and easy to follow.",
+                  "rating": 5
+                }
+              ]
+            }
+          }
+        },
+        "Quote": {
+          "variants": {
+            "WanderQuote1": {
+              "badge": "TRIP NOTES & INQUIRIES",
+              "title": "Planning Your Next Foreign Trip?",
+              "description": "Share your destination ideas, travel month, or route questions and get helpful itinerary pointers.",
+              "ctaText": "Go to Contact Page",
+              "ctaHref": "/contact"
+            }
+          }
+        },
+        "Contact": {
+          "variants": {
+            "WanderContact1": {
+              "badge": "CONTACT WANDER ROUTE",
+              "title": "Get in Touch With",
+              "titleHighlight": "Our Editorial Desk",
+              "description": "Have a question about a train route, destination budget, or collaboration? Send a note below.",
+              "officeTitle": "Editorial Studio",
+              "phoneTitle": "Phone",
+              "emailTitle": "Email",
+              "formTitle": "Send a Travel Inquiry",
+              "submitLabel": "Send Message"
+            }
+          }
+        },
+        "ThankYou": {
+          "variants": {
+            "WanderThankYou1": {
+              "badge": "Message Received",
+              "title": "Thank You for Contacting",
+              "titleHighlight": "Wander Route",
+              "description": "Your travel inquiry has been submitted. Our editorial team will review your route notes and reply soon.",
+              "primaryButton": {
+                "label": "Back to Home",
+                "href": "/"
+              },
+              "secondaryButton": {
+                "label": "Explore Kyoto Guide",
+                "href": "/destinations/kyoto-japan"
+              }
+            }
+          }
+        },
+        "PrivacyPolicy": {
+          "variants": {
+            "WanderPrivacyPolicy1": {
+              "badge": "PRIVACY POLICY",
+              "title": "Your Privacy on",
+              "titleHighlight": "Wander Route",
+              "lastUpdated": "Last updated: December 2026",
+              "intro": "Wander Route respects reader privacy and protects any contact details shared through our inquiry and newsletter forms.",
+              "clauses": [
+                {
+                  "heading": "Information We Collect",
+                  "body": "We only collect details you voluntarily submit—such as your name, email address, and destination inquiry—when reaching out via our contact form."
+                },
+                {
+                  "heading": "How We Use Your Information",
+                  "body": "Submitted details are used solely to reply to your travel questions, destination suggestions, or editorial collaboration inquiries."
+                },
+                {
+                  "heading": "Third-Party Links & Protection",
+                  "body": "Our articles link to official transit operators and public resources. We never sell or rent reader contact information."
+                }
+              ]
+            }
+          }
+        },
+        "Footer": {
+          "variants": {
+            "WanderFooter1": {
+              "logo": "/logo2.webp",
+              "about": "Wander Route shares international travel stories, scenic routes, seasonal timing, and honest budget guides.",
+              "copyright": "© 2026 Wander Route. All Rights Reserved.",
+              "poweredByLabel": "Powered by",
+              "poweredByText": "Lestow",
+              "poweredByHref": "https://lestow.com",
+              "privacyPolicyLabel": "Privacy Policy",
+              "privacyPolicyHref": "/privacy-policy",
+              "termsLabel": "FAQ",
+              "termsHref": "/faq"
+            }
+          }
+        }
+      }
+    }
+  }
+}
