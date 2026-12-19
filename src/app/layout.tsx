@@ -1,31 +1,45 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { DM_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
-import websiteData from "@/data/websiteData.json";
 import Topbar from "@/components/Topbar";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import websiteData from "@/data/websiteData.json";
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: `${websiteData.common.siteName} — ${websiteData.common.tagline}`,
   description:
-    "International travel stories, foreign destinations, rail & ferry guides, and honest budgets.",
+    websiteData.categories.TravelBlog.sections.Footer.variants.WanderFooter1
+      .about,
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${newsreader.variable} scroll-smooth`}
+    >
       <body
-        className={`${inter.className} bg-[#FFFDF9] font-normal text-slate-900 antialiased`}
+        className={`${dmSans.className} min-h-screen bg-[#FAF9F6] text-[15px] leading-relaxed text-slate-900 antialiased selection:bg-orange-100 selection:text-teal-950`}
       >
         <Topbar />
         <Header />

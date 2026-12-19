@@ -1,143 +1,145 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import websiteData from "@/data/websiteData.json";
 
 export default function About() {
+  const pathname = usePathname();
   const about =
     websiteData.categories.TravelBlog.sections.About.variants.WanderAbout1;
   const reduceMotion = useReducedMotion();
+  const isAboutPage = pathname === "/about" || pathname.startsWith("/about/");
 
   const container: Variants = {
     hidden: {},
-    show: { transition: { staggerChildren: 0.1, delayChildren: 0.15 } },
+    show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
   };
 
   const item: Variants = {
-    hidden: { opacity: 0, y: reduceMotion ? 0 : 16 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+    hidden: { opacity: 0, y: reduceMotion ? 0 : 12 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+    },
   };
 
   const listItem: Variants = {
-    hidden: { opacity: 0, x: reduceMotion ? 0 : -12 },
-    show: { opacity: 1, x: 0, transition: { duration: 0.4, ease: "easeOut" } },
+    hidden: { opacity: 0, x: reduceMotion ? 0 : -8 },
+    show: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+    },
   };
 
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-orange-50/60 to-[#FFFDF9] py-16 lg:py-20">
-      {/* Background theme: soft glows + subtle dotted texture */}
-      <motion.div
+    <section className="relative isolate overflow-hidden bg-[#FAF9F6] py-10 lg:py-14">
+      {/* Dark green ambient shadow */}
+      <div
         aria-hidden
-        animate={reduceMotion ? undefined : { y: [0, -14, 0] }}
-        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -left-24 top-10 -z-10 h-72 w-72 rounded-full bg-orange-200/40 blur-3xl"
-      />
-      <motion.div
-        aria-hidden
-        animate={reduceMotion ? undefined : { y: [0, 14, 0] }}
-        transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -right-24 bottom-0 -z-10 h-80 w-80 rounded-full bg-teal-200/30 blur-3xl"
+        className="pointer-events-none absolute -left-24 top-1/2 -z-10 h-[320px] w-[320px] -translate-y-1/2 rounded-full bg-[#0d3331]/14 blur-3xl"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.35] [background-image:radial-gradient(#fdba74_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+        className="pointer-events-none absolute -right-24 bottom-0 -z-10 h-[280px] w-[280px] rounded-full bg-[#062422]/16 blur-3xl"
       />
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8">
-        {/* Image side */}
-        <motion.div
-          initial={{ opacity: 0, x: reduceMotion ? 0 : -28 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="relative"
-        >
-          {/* Offset accent frame behind the image */}
-          <div
-            aria-hidden
-            className="absolute -left-3 -top-3 h-full w-full rounded-3xl border-2 border-orange-300/60"
-          />
-          <div className="group relative overflow-hidden rounded-3xl shadow-lg shadow-orange-900/10">
-            <img
-              src={about.image}
-              alt={about.titleHighlight}
-              className="h-80 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/25 via-transparent to-transparent" />
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.85 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.5, duration: 0.5, ease: "easeOut" }}
-            className="mt-3 sm:absolute sm:-bottom-4 sm:-right-4 sm:mt-0"
-          >
-            <motion.div
-              animate={reduceMotion ? undefined : { y: [0, -5, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="rounded-2xl bg-teal-800 px-5 py-3 text-white shadow-md"
-            >
-              <p className="text-xl font-normal tracking-tight text-amber-300">
-                {about.experienceYears}
-              </p>
-              <p className="text-xs font-normal text-amber-50/90">
-                {about.experienceLabel}
-              </p>
-            </motion.div>
-          </motion.div>
-        </motion.div>
-
-        {/* Text side */}
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+        {/* Left: Compact editorial text column */}
         <motion.div
           variants={container}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.25 }}
-          className="space-y-3"
+          viewport={{ once: true, amount: 0.2 }}
+          className="border-l-2 border-[#0d3331] pl-5 sm:pl-6 lg:col-span-5"
         >
-          <motion.span
+          <motion.div
             variants={item}
-            className="inline-block rounded-full border border-orange-200 bg-orange-50 px-3 py-0.5 text-xs font-medium uppercase text-orange-600"
+            className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0d3331]"
           >
-            {about.badge}
-          </motion.span>
+            <span>{about.badge}</span>
+            <span aria-hidden className="h-[1.5px] w-7 bg-[#0d3331]/60" />
+          </motion.div>
 
           <motion.h2
             variants={item}
-            className="text-2xl font-normal leading-tight tracking-tight text-slate-900 sm:text-3xl lg:whitespace-nowrap"
+            className="mt-2.5 font-serif text-3xl font-normal leading-[1.12] tracking-[-0.02em] text-[#0d3331] sm:text-4xl"
           >
             {about.title}{" "}
-            <span className="text-orange-500">{about.titleHighlight}</span>
+            <span className="text-orange-600">{about.titleHighlight}</span>
           </motion.h2>
 
-          <motion.p variants={item} className="text-sm font-medium text-slate-800">
+          <motion.p
+            variants={item}
+            className="mt-2.5 text-sm font-medium leading-snug text-slate-800 sm:text-[15px]"
+          >
             {about.subtitle}
           </motion.p>
 
           <motion.p
             variants={item}
-            className="text-sm font-normal leading-relaxed text-slate-600"
+            className="mt-2 text-sm font-normal leading-relaxed text-slate-600"
           >
             {about.description}
           </motion.p>
 
-          <motion.ul
-            variants={container}
-            className="space-y-2 rounded-2xl border border-orange-100 bg-white/70 p-4 backdrop-blur-sm"
-          >
+          <motion.ul variants={container} className="mt-3.5 space-y-2 border-t border-stone-200/80 pt-3">
             {about.highlights.map((point) => (
               <motion.li
                 key={point}
                 variants={listItem}
-                className="flex items-start gap-2 text-sm text-slate-700"
+                className="flex items-start gap-2.5 text-sm leading-snug text-slate-700"
               >
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
+                <span
+                  aria-hidden
+                  className="mt-2 h-[1.5px] w-3 shrink-0 bg-[#0d3331]/70"
+                />
                 <span>{point}</span>
               </motion.li>
             ))}
           </motion.ul>
+
+          {!isAboutPage && (
+            <motion.div variants={item} className="mt-5">
+              <Link
+                href={about.ctaHref}
+                className="group inline-flex items-center gap-2 bg-[#0d3331] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white shadow-[0_10px_24px_-8px_rgba(13,51,49,0.5)] transition-colors hover:bg-orange-600"
+              >
+                <span>{about.ctaLabel}</span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </motion.div>
+          )}
+        </motion.div>
+
+        {/* Right: Compact framed photograph */}
+        <motion.div
+          initial={{ opacity: 0, y: reduceMotion ? 0 : 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="relative lg:col-span-7"
+        >
+          <div className="group relative overflow-hidden bg-white shadow-[0_20px_48px_-14px_rgba(6,36,34,0.42)]">
+            <img
+              src={about.image}
+              alt={about.titleHighlight}
+              className="h-[260px] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] sm:h-[320px] lg:h-[360px]"
+            />
+          </div>
+
+          <div className="mt-3 flex items-baseline gap-2.5 border-t border-stone-200 pt-2.5 sm:absolute sm:-bottom-4 sm:right-5 sm:mt-0 sm:border-t-0 sm:bg-[#0d3331] sm:px-4 sm:py-2.5 sm:text-white sm:shadow-[0_12px_28px_-10px_rgba(6,36,34,0.5)]">
+            <span className="font-serif text-xl font-normal text-[#0d3331] sm:text-2xl sm:text-amber-300">
+              {about.experienceYears}
+            </span>
+            <span className="text-xs font-medium text-slate-600 sm:text-teal-50/90">
+              {about.experienceLabel}
+            </span>
+          </div>
         </motion.div>
       </div>
     </section>

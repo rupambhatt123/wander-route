@@ -3,23 +3,41 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import {
-  ArrowUpRight,
-  CalendarDays,
-  ChevronLeft,
-  ChevronRight,
-  MapPin,
-} from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Compass } from "lucide-react";
 import websiteData from "@/data/websiteData.json";
 
-export default function Destinations() {
-  const dest =
-    websiteData.categories.TravelBlog.sections.Destinations.variants
-      .WanderDestinations1;
+interface DestinationsProps {
+  showAll?: boolean;
+}
+
+type DestinationItem = {
+  slug: string;
+  name: string;
+  region: string;
+  summary: string;
+  image: string;
+  dailyBudget?: string;
+  bestSeason?: string;
+};
+
+type DestinationsVariantData = {
+  badge: string;
+  title: string;
+  titleHighlight: string;
+  description: string;
+  cardCtaText: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  items: DestinationItem[];
+};
+
+export default function Destinations({ showAll = false }: DestinationsProps) {
+  const dest = websiteData.categories.TravelBlog.sections.Destinations.variants
+    .WanderDestinations1 as DestinationsVariantData;
   const reduceMotion = useReducedMotion();
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [itemsPerView, setItemsPerView] = useState(4);
+  const [itemsPerView, setItemsPerView] = useState(3);
 
   useEffect(() => {
     const updateView = () => {
@@ -28,7 +46,7 @@ export default function Destinations() {
       } else if (window.innerWidth < 1024) {
         setItemsPerView(2);
       } else {
-        setItemsPerView(4);
+        setItemsPerView(3);
       }
     };
 
@@ -55,171 +73,177 @@ export default function Destinations() {
 
   const header: Variants = {
     hidden: {},
-    show: { transition: { staggerChildren: 0.1 } },
+    show: { transition: { staggerChildren: 0.08 } },
   };
 
   const headerItem: Variants = {
-    hidden: { opacity: 0, y: reduceMotion ? 0 : 14 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
+    hidden: { opacity: 0, y: reduceMotion ? 0 : 12 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+    },
+  };
+
+  const cardCtaLabel = dest.cardCtaText.replace(" →", "").trim();
+
+  const renderCard = (item: DestinationItem) => {
+    const targetHref = `/destinations/${item.slug}`;
+
+    return (
+      <article className="group grid h-full grid-cols-1 items-center gap-3.5 rounded-2xl border border-stone-200/80 bg-white/95 p-3.5 shadow-[0_14px_32px_-18px_rgba(13,51,49,0.32)] backdrop-blur-sm transition-shadow duration-300 hover:shadow-[0_20px_42px_-16px_rgba(13,51,49,0.45)] sm:grid-cols-12">
+        <div className="flex flex-col sm:col-span-7">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0d3331]/10 text-[#0d3331]">
+            <Compass className="h-4 w-4" />
+          </div>
+
+          <Link href={targetHref} className="mt-2.5">
+            <h3 className="font-serif text-lg font-normal leading-snug text-[#0d3331] transition-colors group-hover:text-orange-600 sm:text-[19px]">
+              {item.name}
+            </h3>
+          </Link>
+
+          <p className="mt-1 line-clamp-3 text-xs font-normal leading-relaxed text-slate-600">
+            {item.summary}
+          </p>
+
+          <div className="mt-3 pt-0.5">
+            <Link
+              href={targetHref}
+              className="group/link inline-flex items-center gap-1 text-xs font-medium text-orange-600 transition-colors hover:text-[#0d3331]"
+            >
+              <span>{cardCtaLabel}</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/link:translate-x-1" />
+            </Link>
+          </div>
+        </div>
+
+        <Link
+          href={targetHref}
+          className="relative block overflow-hidden rounded-xl bg-stone-100 sm:col-span-5"
+        >
+          <img
+            src={item.image}
+            alt={item.name}
+            className="h-36 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] sm:h-36"
+          />
+        </Link>
+      </article>
+    );
   };
 
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-b from-amber-50/60 via-[#FFFDF9] to-amber-50/60 py-12">
-      {/* Background theme: soft glows + subtle grid texture */}
-      <motion.div
+    <section className="relative isolate overflow-hidden bg-[#FAF9F6] py-8 lg:py-10">
+      {/* Visible dark green ambient shadows */}
+      <div
         aria-hidden
-        animate={reduceMotion ? undefined : { y: [0, 14, 0], x: [0, 8, 0] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -right-20 -top-10 -z-10 h-72 w-72 rounded-full bg-teal-200/30 blur-3xl"
-      />
-      <motion.div
-        aria-hidden
-        animate={reduceMotion ? undefined : { y: [0, -14, 0], x: [0, -8, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -bottom-16 -left-20 -z-10 h-72 w-72 rounded-full bg-orange-200/40 blur-3xl"
+        className="pointer-events-none absolute -left-20 top-1/2 -z-10 h-80 w-80 -translate-y-1/2 rounded-full bg-[#0d3331]/22 blur-3xl"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-40 [background-image:linear-gradient(to_right,#fed7aa33_1px,transparent_1px),linear-gradient(to_bottom,#fed7aa33_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_80%)]"
+        className="pointer-events-none absolute -right-16 -top-12 -z-10 h-72 w-72 rounded-full bg-[#062422]/20 blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute bottom-0 left-1/2 -z-10 h-48 w-[520px] -translate-x-1/2 rounded-full bg-[#0d3331]/16 blur-3xl"
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <motion.div
+          variants={header}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.3 }}
+          className="mx-auto max-w-2xl text-center"
+        >
           <motion.div
-            variants={header}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-            className="max-w-2xl"
+            variants={headerItem}
+            className="flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0d3331]"
           >
-            <motion.span
-              variants={headerItem}
-              className="inline-block rounded-full border border-teal-200 bg-teal-50 px-3 py-0.5 text-xs font-medium uppercase text-teal-800"
-            >
-              {dest.badge}
-            </motion.span>
-            <motion.h2
-              variants={headerItem}
-              className="mt-2 text-2xl font-normal tracking-tight text-slate-900 sm:text-3xl"
-            >
-              {dest.title}{" "}
-              <span className="text-orange-500">{dest.titleHighlight}</span>
-            </motion.h2>
-            <motion.div
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.25, ease: "easeOut" }}
-              style={{ originX: 0 }}
-              className="mt-2 h-0.5 w-14 rounded-full bg-orange-400"
-            />
-            <motion.p
-              variants={headerItem}
-              className="mt-2 text-sm font-normal text-slate-600"
-            >
-              {dest.description}
-            </motion.p>
+            <span aria-hidden className="h-[1px] w-8 bg-[#0d3331]/40" />
+            <span>{dest.badge}</span>
+            <span aria-hidden className="h-[1px] w-8 bg-[#0d3331]/40" />
           </motion.div>
 
-          {/* Slider Arrow Controls */}
-          <div className="flex items-center gap-2 self-end">
-            <button
-              type="button"
-              onClick={handlePrev}
-              disabled={currentIndex === 0}
-              aria-label="Previous destination"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-orange-200 bg-white text-slate-700 shadow-sm transition hover:border-orange-500 hover:bg-orange-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-orange-200 disabled:hover:bg-white disabled:hover:text-slate-700"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              disabled={currentIndex >= maxIndex}
-              aria-label="Next destination"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-orange-200 bg-white text-slate-700 shadow-sm transition hover:border-orange-500 hover:bg-orange-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-orange-200 disabled:hover:bg-white disabled:hover:text-slate-700"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-
-        {/* Carousel Track */}
-        <div className="overflow-hidden py-1">
-          <div
-            className="flex transition-transform duration-500 ease-out"
-            style={{
-              transform: `translateX(-${(currentIndex * 100) / itemsPerView}%)`,
-            }}
+          <motion.h2
+            variants={headerItem}
+            className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-[#0d3331] sm:text-4xl"
           >
+            {dest.title}{" "}
+            <span className="text-orange-600">{dest.titleHighlight}</span>
+          </motion.h2>
+
+          <motion.p
+            variants={headerItem}
+            className="mt-1.5 text-sm font-normal leading-relaxed text-slate-600"
+          >
+            {dest.description}
+          </motion.p>
+        </motion.div>
+
+        {showAll ? (
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {dest.items.map((item) => (
-              <div
-                key={item.slug}
-                className="shrink-0 px-2"
-                style={{ width: `${100 / itemsPerView}%` }}
-              >
-                <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-orange-100 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-900/10 hover:ring-orange-300">
-                  {/* Image with floating chips */}
-                  <Link
-                    href="/destinations/kyoto-japan"
-                    className="relative block overflow-hidden rounded-xl"
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="h-40 w-full object-cover transition duration-700 ease-out group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/5 to-transparent" />
-
-                    <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-medium text-orange-600 shadow-sm backdrop-blur-md">
-                      <MapPin className="h-3 w-3" />
-                      {item.region}
-                    </span>
-
-                    <span className="absolute bottom-2.5 left-2.5 rounded-full bg-teal-700/95 px-2.5 py-0.5 text-[11px] font-medium text-white shadow-sm">
-                      {item.dailyBudget}
-                    </span>
-                  </Link>
-
-                  {/* Content */}
-                  <div className="flex flex-1 flex-col px-2.5 pb-2.5 pt-3">
-                    <Link href="/destinations/kyoto-japan">
-                      <h3 className="truncate text-base font-medium tracking-tight text-slate-900 transition group-hover:text-orange-500">
-                        {item.name}
-                      </h3>
-                    </Link>
-                    <p className="mt-1 line-clamp-2 text-xs font-normal leading-relaxed text-slate-600">
-                      {item.summary}
-                    </p>
-
-                    {/* Single-line footer row */}
-                    <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-                      <span className="inline-flex min-w-0 items-center gap-1 whitespace-nowrap rounded-full bg-amber-50 px-2 py-1 text-[10px] text-slate-600">
-                        <CalendarDays className="h-3 w-3 shrink-0 text-orange-500" />
-                        <span className="truncate">{item.bestSeason}</span>
-                      </span>
-                      <Link
-                        href="/destinations/kyoto-japan"
-                        className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[11px] font-medium text-orange-500 transition hover:text-orange-600"
-                      >
-                        <span>{dest.cardCtaText.replace(" →", "")}</span>
-                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-50 text-orange-500 transition duration-300 group-hover:bg-orange-500 group-hover:text-white">
-                          <ArrowUpRight className="h-3 w-3" />
-                        </span>
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Accent line that grows on hover */}
-                  <span
-                    aria-hidden
-                    className="absolute inset-x-4 bottom-0 h-0.5 origin-left scale-x-0 rounded-full bg-gradient-to-r from-orange-400 to-teal-500 transition-transform duration-500 group-hover:scale-x-100"
-                  />
-                </div>
-              </div>
+              <div key={item.slug}>{renderCard(item)}</div>
             ))}
           </div>
-        </div>
+        ) : (
+          <>
+            <div className="mt-6 overflow-hidden py-1">
+              <div
+                className="flex transition-transform duration-500 ease-out"
+                style={{
+                  transform: `translateX(-${(currentIndex * 100) / itemsPerView}%)`,
+                }}
+              >
+                {dest.items.map((item) => (
+                  <div
+                    key={item.slug}
+                    className="shrink-0 px-2"
+                    style={{ width: `${100 / itemsPerView}%` }}
+                  >
+                    {renderCard(item)}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              {dest.ctaLabel && dest.ctaHref ? (
+                <Link
+                  href={dest.ctaHref}
+                  className="group inline-flex items-center gap-2 bg-[#0d3331] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white shadow-[0_10px_22px_-8px_rgba(13,51,49,0.5)] transition-colors hover:bg-orange-600"
+                >
+                  <span>{dest.ctaLabel}</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              ) : (
+                <div />
+              )}
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  disabled={currentIndex === 0}
+                  aria-label="Previous destination"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-300 bg-white text-[#0d3331] transition-colors hover:border-[#0d3331] hover:bg-[#0d3331] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  disabled={currentIndex >= maxIndex}
+                  aria-label="Next destination"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-300 bg-white text-[#0d3331] transition-colors hover:border-[#0d3331] hover:bg-[#0d3331] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

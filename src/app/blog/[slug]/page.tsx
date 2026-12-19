@@ -1,13 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowUpRight,
-  BookOpen,
+  ArrowRight,
   CalendarDays,
   CheckCircle2,
   Clock,
-  Compass,
-  Lightbulb,
   MapPin,
   Route,
   Wallet,
@@ -27,370 +24,216 @@ export default async function BlogDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const blogSection =
-    websiteData.categories.TravelBlog.sections.Blog.variants.WanderBlog1 as typeof websiteData.categories.TravelBlog.sections.Blog.variants.WanderBlog1 & {
-      detailPage: {
-        breadcrumbCurrentLabel: string;
-        metaLabels: {
-          bestTime: string;
-          budget: string;
-          transport: string;
-        };
-        storySection: {
-          titlePrefix: string;
-          titleHighlight: string;
-        };
-        takeawaysSection: {
-          titlePrefix: string;
-        };
-        tipsSection: {
-          title: string;
-        };
-        relatedSection: {
-          titlePrefix: string;
-          titleHighlight: string;
-        };
-        sidebar: {
-          jumpHeading: string;
-          jumpLinks: { label: string; href: string }[];
-          snapshotHeading: string;
-          snapshotLabels: {
-            category: string;
-            location: string;
-            bestTime: string;
-            budget: string;
-          };
-          cta: {
-            badge: string;
-            titlePrefix: string;
-            titleSuffix: string;
-            description: string;
-            buttonText: string;
-          };
-        };
-      };
-    };
 
+  const blogSection =
+    websiteData.categories.TravelBlog.sections.Blog.variants.WanderBlog1;
   const pageBanner =
     websiteData.categories.TravelBlog.sections.PageBanners.variants
       .WanderPageBanner1;
-  const post = blogSection.posts.find((p) => p.slug === slug);
 
+  const post = blogSection.posts.find((p) => p.slug === slug);
   if (!post) notFound();
 
-  const detail = blogSection.detailPage;
-  const relatedPosts = blogSection.posts
-    .filter((p) => p.slug !== post.slug)
-    .slice(0, 2);
+  const quickStats = [
+    {
+      label: "Best Time",
+      value: post.bestTime,
+      Icon: CalendarDays,
+    },
+    {
+      label: "Budget",
+      value: post.budget,
+      Icon: Wallet,
+    },
+    {
+      label: "Transport",
+      value: post.transport,
+      Icon: Route,
+    },
+    {
+      label: "Read Time",
+      value: post.readTime,
+      Icon: Clock,
+    },
+  ];
 
   return (
-    <div className="relative isolate scroll-smooth overflow-x-clip bg-gradient-to-b from-amber-50/50 via-[#FFFDF9] to-teal-50/40">
+    <div className="min-h-screen bg-[#FAF9F6] text-slate-800">
+      {/* Reusable Page Banner */}
       <PageBanner
-        pageKey="blog"
-        middleLabel={pageBanner.pages.blog.currentLabel}
-        middleHref="/blog"
-        currentLabelOverride={detail.breadcrumbCurrentLabel}
-        titleOverride={post.title}
-        titleHighlightOverride=""
+        title={post.title}
+        image={post.image}
+        breadcrumbs={[
+          { label: pageBanner.homeLabel, href: pageBanner.homeHref },
+          {
+            label: pageBanner.pages.blog.currentLabel,
+            href: "/blog",
+          },
+          { label: post.title },
+        ]}
       />
 
-      <article className="py-6">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-            {/* MAIN ARTICLE (Left 8 cols) */}
-            <div className="space-y-5 lg:col-span-8">
-              {/* Hero / Overview */}
-              <section
-                id="overview"
-                className="scroll-mt-24 overflow-hidden rounded-2xl border border-orange-100 bg-white p-4 shadow-sm"
-              >
-                <div className="relative mb-4 overflow-hidden rounded-xl">
-                  <img
-                    src={post.image}
-                    alt={post.title}
-                    className="h-64 w-full object-cover sm:h-80"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent" />
-                  <div className="absolute bottom-3 left-3 right-3 text-white">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-medium uppercase backdrop-blur-md">
-                      <MapPin className="h-3 w-3 text-amber-300" />
-                      {post.category} • {post.location}
-                    </span>
-                    <h2 className="mt-1.5 text-2xl font-normal leading-tight tracking-tight sm:text-3xl">
-                      {post.title}
-                    </h2>
-                  </div>
-                </div>
+      {/* Reference Layout: Sticky Left "Plan a Trip" Card + Right Content */}
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-12">
+          {/* LEFT: Sticky Plan a Trip / Destination Guide Card */}
+          <aside className="lg:sticky lg:top-24 lg:col-span-4 xl:col-span-3">
+            <div className="relative overflow-hidden rounded-3xl bg-[#0d3331] shadow-[0_18px_40px_-16px_rgba(13,51,49,0.45)]">
+              <img
+                src={post.image}
+                alt={post.title}
+                className="h-[380px] w-full object-cover object-center"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-gradient-to-t from-[#061b1a] via-[#0d3331]/75 to-transparent"
+              />
 
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 text-xs text-slate-500">
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center gap-1">
-                      <CalendarDays className="h-3.5 w-3.5 text-orange-500" />
-                      {post.date}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-teal-700">
-                      <Clock className="h-3.5 w-3.5" />
-                      {post.readTime}
-                    </span>
-                  </div>
-                  <span className="rounded-full bg-orange-50 px-2.5 py-0.5 text-[11px] font-medium text-orange-600">
-                    {post.location}
-                  </span>
-                </div>
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-amber-200 backdrop-blur-sm">
+                  <MapPin className="h-3 w-3" />
+                  {post.location}
+                </span>
 
-                <p className="mt-3 text-sm leading-relaxed text-slate-700">
-                  {post.summary}
+                <h2 className="mt-2.5 font-serif text-2xl font-normal leading-tight">
+                  Plan a Trip
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-teal-50/85">
+                  Explore the full destination guide, routes, and seasonal
+                  notes for {post.location}.
                 </p>
 
-                <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                  <div className="flex items-center gap-2.5 rounded-xl border border-orange-100 bg-amber-50/40 p-2.5">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-500/10 text-orange-600">
-                      <Clock className="h-4 w-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-[10px] uppercase tracking-wide text-slate-500">
-                        {detail.metaLabels.bestTime}
-                      </p>
-                      <p className="truncate text-xs font-medium text-slate-900">
-                        {post.bestTime}
-                      </p>
-                    </div>
-                  </div>
+                <Link
+                  href={`/destinations/${post.destinationSlug}`}
+                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-600 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-orange-500"
+                >
+                  <span>View Guide</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          </aside>
 
-                  <div className="flex items-center gap-2.5 rounded-xl border border-orange-100 bg-amber-50/40 p-2.5">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-500/10 text-orange-600">
-                      <Wallet className="h-4 w-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-[10px] uppercase tracking-wide text-slate-500">
-                        {detail.metaLabels.budget}
-                      </p>
-                      <p className="truncate text-xs font-medium text-slate-900">
-                        {post.budget}
-                      </p>
-                    </div>
-                  </div>
+          {/* RIGHT: Reference Stacked Editorial Sections */}
+          <article className="space-y-6 lg:col-span-8 xl:col-span-9">
+            {/* 1. Hero Card + 4 Info Chips */}
+            <section className="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-[0_12px_30px_-20px_rgba(13,51,49,0.2)] sm:p-7">
+              <span className="inline-block rounded-full bg-orange-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-orange-600">
+                {post.category} • {post.date}
+              </span>
 
-                  <div className="flex items-center gap-2.5 rounded-xl border border-orange-100 bg-amber-50/40 p-2.5">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-500/10 text-orange-600">
-                      <Route className="h-4 w-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-[10px] uppercase tracking-wide text-slate-500">
-                        {detail.metaLabels.transport}
-                      </p>
-                      <p className="truncate text-xs font-medium text-slate-900">
-                        {post.transport}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </section>
+              <h2 className="mt-2.5 font-serif text-3xl font-normal leading-[1.12] tracking-[-0.02em] text-[#0d3331] sm:text-4xl">
+                {post.title}
+              </h2>
 
-              {/* Full Article Content */}
-              <section
-                id="story"
-                className="scroll-mt-24 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm"
-              >
-                <div className="mb-3 flex items-center gap-2 text-teal-800">
-                  <BookOpen className="h-4 w-4 text-orange-500" />
-                  <h2 className="text-lg font-normal tracking-tight text-slate-900">
-                    {detail.storySection.titlePrefix}{" "}
-                    <span className="text-orange-500">
-                      {detail.storySection.titleHighlight}
-                    </span>
-                  </h2>
-                </div>
-                <div className="space-y-4 text-sm leading-7 text-slate-700 sm:text-[15px]">
+              <div className="mt-5 overflow-hidden rounded-2xl border border-stone-200/70">
+                <img
+                  src={post.image}
+                  alt={post.title}
+                  className="h-64 w-full object-cover sm:h-80"
+                />
+              </div>
+
+              <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+                {post.summary}
+              </p>
+
+              {/* 4 Compact Stat Cards */}
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {quickStats.map(({ label, value, Icon }) => (
+                  <div
+                    key={label}
+                    className="flex flex-col items-center rounded-2xl border border-stone-200/80 bg-[#FAF9F6] p-3.5 text-center"
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0d3331]/10 text-[#0d3331]">
+                      <Icon className="h-4 w-4" />
+                    </div>
+                    <p className="mt-2 text-[11px] text-slate-500">{label}</p>
+                    <p className="mt-0.5 text-xs font-medium text-[#0d3331] sm:text-[13px]">
+                      {value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* 2. Full Article Story Card */}
+            {post.content && post.content.length > 0 && (
+              <section className="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-[0_12px_30px_-20px_rgba(13,51,49,0.2)] sm:p-7">
+                <h2 className="font-serif text-2xl font-normal text-[#0d3331] sm:text-3xl">
+                  The Story
+                </h2>
+                <div
+                  aria-hidden
+                  className="mt-2 h-0.5 w-12 rounded-full bg-orange-600"
+                />
+
+                <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
                   {post.content.map((para, index) => (
                     <p key={index}>{para}</p>
                   ))}
                 </div>
               </section>
+            )}
 
-              {/* Key Takeaways */}
-              {post.keyTakeaways.length > 0 && (
-                <section
-                  id="takeaways"
-                  className="scroll-mt-24 rounded-2xl border border-teal-100 bg-white p-4 shadow-sm"
-                >
-                  <h2 className="mb-3 text-base font-normal tracking-tight text-slate-900">
-                    {detail.takeawaysSection.titlePrefix}{" "}
-                    <span className="text-orange-500">{post.location}</span>
-                  </h2>
-                  <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {post.keyTakeaways.map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-start gap-2 rounded-xl border border-teal-100 bg-teal-50/40 px-3 py-2 text-xs text-slate-700"
-                      >
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
+            {/* 3. Key Takeaways Card */}
+            {post.keyTakeaways && post.keyTakeaways.length > 0 && (
+              <section className="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-[0_12px_30px_-20px_rgba(13,51,49,0.2)] sm:p-7">
+                <h2 className="font-serif text-2xl font-normal text-[#0d3331] sm:text-3xl">
+                  Key Takeaways
+                </h2>
+                <div
+                  aria-hidden
+                  className="mt-2 h-0.5 w-12 rounded-full bg-orange-600"
+                />
 
-              {/* Field Tips */}
-              {post.proTips.length > 0 && (
-                <section
-                  id="tips"
-                  className="scroll-mt-24 rounded-2xl border border-orange-100 bg-white p-4 shadow-sm"
-                >
-                  <div className="mb-3 flex items-center gap-2">
-                    <Lightbulb className="h-4 w-4 text-orange-500" />
-                    <h2 className="text-base font-normal tracking-tight text-slate-900">
-                      {detail.tipsSection.title}
-                    </h2>
-                  </div>
-                  <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-                    {post.proTips.map((tip) => (
-                      <div
-                        key={tip.title}
-                        className="rounded-xl border border-amber-100 bg-amber-50/40 p-3"
-                      >
-                        <h3 className="text-xs font-medium text-slate-900">
-                          {tip.title}
-                        </h3>
-                        <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
-                          {tip.description}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              {/* Related Stories */}
-              {relatedPosts.length > 0 && (
-                <section id="more-stories" className="scroll-mt-24 pt-1">
-                  <h2 className="mb-3 text-lg font-normal tracking-tight text-slate-900">
-                    {detail.relatedSection.titlePrefix}{" "}
-                    <span className="text-orange-500">
-                      {detail.relatedSection.titleHighlight}
-                    </span>
-                  </h2>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    {relatedPosts.map((related) => (
-                      <Link
-                        key={related.slug}
-                        href={`/blog/${related.slug}`}
-                        className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm transition hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-md"
-                      >
-                        <img
-                          src={related.image}
-                          alt={related.title}
-                          className="h-36 w-full rounded-xl object-cover transition duration-500 group-hover:scale-105"
-                        />
-                        <div className="flex flex-1 flex-col p-2.5">
-                          <p className="flex items-center gap-3 text-[11px] font-medium text-orange-500">
-                            <span>{related.location}</span>
-                            <span className="text-teal-700">
-                              {related.readTime}
-                            </span>
-                          </p>
-                          <h3 className="mt-1 text-sm font-medium text-slate-900 group-hover:text-orange-500">
-                            {related.title}
-                          </h3>
-                          <p className="mt-1 line-clamp-2 text-[11px] text-slate-600">
-                            {related.summary}
-                          </p>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </section>
-              )}
-            </div>
-
-            {/* STICKY RIGHT SIDEBAR (4 cols) */}
-            <aside className="space-y-4 lg:sticky lg:top-24 lg:col-span-4">
-              {/* On This Article */}
-              <div className="rounded-2xl border border-orange-100 bg-white p-4 shadow-sm">
-                <div className="mb-2.5 flex items-center gap-2 text-slate-900">
-                  <Compass className="h-4 w-4 text-orange-500" />
-                  <h3 className="text-sm font-medium">
-                    {detail.sidebar.jumpHeading}
-                  </h3>
-                </div>
-                <nav className="grid grid-cols-2 gap-1.5 lg:grid-cols-1">
-                  {detail.sidebar.jumpLinks.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs text-slate-600 transition hover:bg-amber-50 hover:text-orange-600"
+                <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {post.keyTakeaways.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2.5 text-sm text-slate-700"
                     >
-                      <span>{link.label}</span>
-                      <ArrowUpRight className="h-3 w-3 opacity-60" />
-                    </a>
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-orange-600" />
+                      <span>{point}</span>
+                    </li>
                   ))}
-                </nav>
-              </div>
+                </ul>
+              </section>
+            )}
 
-              {/* Article Snapshot */}
-              <div className="rounded-2xl border border-teal-100 bg-teal-50/50 p-4">
-                <h3 className="text-sm font-medium text-teal-950">
-                  {detail.sidebar.snapshotHeading}
-                </h3>
-                <dl className="mt-2.5 space-y-2 text-xs">
-                  <div className="flex justify-between gap-2 border-b border-teal-100 pb-1.5">
-                    <dt className="text-slate-500">
-                      {detail.sidebar.snapshotLabels.category}
-                    </dt>
-                    <dd className="font-medium text-slate-900">
-                      {post.category}
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-2 border-b border-teal-100 pb-1.5">
-                    <dt className="text-slate-500">
-                      {detail.sidebar.snapshotLabels.location}
-                    </dt>
-                    <dd className="font-medium text-slate-900">
-                      {post.location}
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-2 border-b border-teal-100 pb-1.5">
-                    <dt className="text-slate-500">
-                      {detail.sidebar.snapshotLabels.bestTime}
-                    </dt>
-                    <dd className="font-medium text-slate-900">
-                      {post.bestTime}
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-slate-500">
-                      {detail.sidebar.snapshotLabels.budget}
-                    </dt>
-                    <dd className="font-medium text-teal-800">{post.budget}</dd>
-                  </div>
-                </dl>
-              </div>
+            {/* 4. Numbered Steps (01, 02, 03) Field Tips */}
+            {post.proTips && post.proTips.length > 0 && (
+              <section className="rounded-3xl border border-stone-200/80 bg-white p-5 shadow-[0_12px_30px_-20px_rgba(13,51,49,0.2)] sm:p-7">
+                <h2 className="font-serif text-2xl font-normal text-[#0d3331] sm:text-3xl">
+                  Field Tips for {post.location}
+                </h2>
+                <p className="mt-1 text-xs text-slate-500 sm:text-sm">
+                  Practical reminders to keep the pace calm and local.
+                </p>
 
-              {/* Destination Guide CTA */}
-              <div className="rounded-2xl bg-gradient-to-br from-teal-900 to-slate-900 p-4 text-white shadow-sm">
-                <p className="text-[11px] font-medium uppercase tracking-wider text-amber-300">
-                  {detail.sidebar.cta.badge}
-                </p>
-                <h3 className="mt-1 text-base font-normal leading-snug">
-                  {detail.sidebar.cta.titlePrefix} {post.location}{" "}
-                  {detail.sidebar.cta.titleSuffix}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-amber-50/80">
-                  {detail.sidebar.cta.description}
-                </p>
-                <Link
-                  href={`/destinations/${post.destinationSlug}`}
-                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-orange-500 px-4 py-2 text-xs font-medium text-white transition hover:bg-orange-600"
-                >
-                  {detail.sidebar.cta.buttonText}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </aside>
-          </div>
+                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  {post.proTips.map((tip, idx) => (
+                    <div
+                      key={tip.title}
+                      className="relative flex flex-col items-center rounded-2xl border border-stone-200/80 bg-[#FAF9F6] px-4 pb-5 pt-7 text-center"
+                    >
+                      <span className="absolute -top-3.5 flex h-7 w-7 items-center justify-center rounded-full bg-orange-600 text-[11px] font-semibold text-white shadow-sm">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="mt-1 font-serif text-base font-normal text-[#0d3331]">
+                        {tip.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                        {tip.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+          </article>
         </div>
-      </article>
+      </main>
     </div>
   );
 }

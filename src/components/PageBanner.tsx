@@ -1,71 +1,149 @@
-import Link from "next/link";
-import websiteData from "@/data/websiteData.json";
-import { PageBannerKey } from "@/types/website";
+"use client";
 
-interface PageBannerExtraProps {
-  middleLabel?: string;
-  middleHref?: string;
-  currentLabelOverride?: string;
-  titleOverride?: string;
-  titleHighlightOverride?: string;
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ChevronRight } from "lucide-react";
+import websiteData from "@/data/websiteData.json";
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
 }
+
+type PageKey =
+  keyof typeof websiteData.categories.TravelBlog.sections.PageBanners.variants.WanderPageBanner1.pages;
+
+interface PageBannerProps {
+  pageKey?: PageKey;
+  title?: string;
+  image?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  syncWithDestinationsDropdown?: boolean;
+}
+
+export const DESTINATION_SELECT_EVENT = "wander:destination-select";
 
 export default function PageBanner({
   pageKey,
-  middleLabel,
-  middleHref,
-  currentLabelOverride,
-  titleOverride,
-  titleHighlightOverride,
-}: PageBannerKey & PageBannerExtraProps) {
-  const banner =
+  title,
+  image,
+  breadcrumbs,
+  syncWithDestinationsDropdown = true,
+}: PageBannerProps) {
+  const pathname = usePathname();
+  const bannerData =
     websiteData.categories.TravelBlog.sections.PageBanners.variants
       .WanderPageBanner1;
-  const page = banner.pages[pageKey];
+  const destinations =
+    websiteData.categories.TravelBlog.sections.Destinations.variants
+      .WanderDestinations1.items;
 
-  const currentLabel = currentLabelOverride ?? page.currentLabel;
-  const title = titleOverride ?? page.title;
-  const titleHighlight = titleHighlightOverride ?? page.titleHighlight;
+  const routeSlug = useMemo(() => {
+    const match = pathname?.match(/^\/destinations\/([^/?#]+)/);
+    return match?.[1] ?? null;
+  }, [pathname]);
+
+  const [eventSlug, setEventSlug] = useState<string | null>(null);
+
+  useEffect(() => {
+    setEventSlug(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!syncWithDestinationsDropdown || !routeSlug) return;
+
+    const onSelect = (event: Event) => {
+      const customEvent = event as CustomEvent<{ slug?: string }>;
+      setEventSlug(customEvent.detail?.slug ?? null);
+    };
+
+    window.addEventListener(DESTINATION_SELECT_EVENT, onSelect);
+    return () => window.removeEventListener(DESTINATION_SELECT_EVENT, onSelect);
+  }, [syncWithDestinationsDropdown, routeSlug]);
+
+  const effectiveSlug = routeSlug ? eventSlug ?? routeSlug : null;
+
+  const activeDestination = useMemo(() => {
+    if (!effectiveSlug) return null;
+    return destinations.find((d) => d.slug === effectiveSlug) ?? null;
+  }, [destinations, effectiveSlug]);
+
+  const pageInfo = pageKey ? bannerData.pages[pageKey] : undefined;
+
+  const resolvedTitle =
+    activeDestination?.name ||
+    title ||
+    `${pageInfo?.title ?? ""} ${pageInfo?.titleHighlight ?? ""}`.trim();
+
+  const resolvedImage = activeDestination?.image || image;
+
+  const trail: BreadcrumbItem[] = activeDestination
+    ? [
+        { label: bannerData.homeLabel, href: bannerData.homeHref },
+        {
+          label: bannerData.pages.destinations.currentLabel,
+          href: "/destinations",
+        },
+        { label: activeDestination.name },
+      ]
+    : breadcrumbs ?? [
+        { label: bannerData.homeLabel, href: bannerData.homeHref },
+        ...(pageInfo ? [{ label: pageInfo.currentLabel }] : []),
+      ];
 
   return (
-    <section className="relative overflow-hidden border-b border-teal-800/60 bg-gradient-to-r from-teal-950 via-teal-900 to-slate-900 py-14 text-white">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-orange-500/20 blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-24 left-1/4 h-56 w-56 rounded-full bg-amber-400/15 blur-3xl"
-      />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-3 flex items-center gap-2 text-xs font-medium text-amber-100/80">
-          <Link
-            href={banner.homeHref}
-            className="transition hover:text-orange-400"
-          >
-            {banner.homeLabel}
-          </Link>
-          <span className="text-teal-400">/</span>
-          {middleLabel && middleHref ? (
-            <>
-              <Link
-                href={middleHref}
-                className="transition hover:text-orange-400"
-              >
-                {middleLabel}
-              </Link>
-              <span className="text-teal-400">/</span>
-            </>
-          ) : null}
-          <span className="text-orange-400">{currentLabel}</span>
+    <header className="relative overflow-hidden bg-[#0d3331] py-8 text-white sm:py-10">
+      {resolvedImage && (
+        <div className="absolute inset-0">
+          <img
+            src={resolvedImage}
+            alt={resolvedTitle}
+            className="h-full w-full object-cover object-center opacity-25"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-gradient-to-r from-[#061b1a]/95 via-[#0d3331]/85 to-[#0d3331]/65"
+          />
         </div>
+      )}
 
-        <h1 className="text-3xl font-normal tracking-tight text-white sm:text-5xl">
-          {title}{" "}
-          <span className="text-orange-400">{titleHighlight}</span>
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-1.5 text-xs text-teal-100/80"
+        >
+          {trail.map((item, idx) => {
+            const isLast = idx === trail.length - 1;
+            return (
+              <span
+                key={`${item.label}-${idx}`}
+                className="flex items-center gap-1.5"
+              >
+                {idx > 0 && (
+                  <ChevronRight className="h-3.5 w-3.5 text-teal-200/50" />
+                )}
+                {item.href && !isLast ? (
+                  <Link
+                    href={item.href}
+                    className="transition hover:text-orange-400"
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <span className="font-medium text-orange-400">
+                    {item.label}
+                  </span>
+                )}
+              </span>
+            );
+          })}
+        </nav>
+
+        <h1 className="mt-2.5 font-serif text-3xl font-normal leading-[1.12] tracking-[-0.02em] text-white sm:text-4xl">
+          {resolvedTitle}
         </h1>
       </div>
-    </section>
+    </header>
   );
 }

@@ -49,106 +49,101 @@ export default function Gallery() {
 
   const header: Variants = {
     hidden: {},
-    show: { transition: { staggerChildren: 0.1 } },
+    show: { transition: { staggerChildren: 0.08 } },
   };
 
   const headerItem: Variants = {
-    hidden: { opacity: 0, y: reduceMotion ? 0 : 16 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+    hidden: { opacity: 0, y: reduceMotion ? 0 : 12 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+    },
   };
 
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-b from-amber-50/60 via-[#FFFDF9] to-amber-50/60 py-20">
-      {/* Background theme: soft glows + dotted texture */}
-      <motion.div
+    <section className="relative isolate overflow-hidden bg-[#FAF9F6] py-10 lg:py-12">
+      {/* Subtle dark green ambient shadows */}
+      <div
         aria-hidden
-        animate={reduceMotion ? undefined : { y: [0, 16, 0], x: [0, -10, 0] }}
-        transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -left-20 top-0 -z-10 h-80 w-80 rounded-full bg-orange-200/40 blur-3xl"
-      />
-      <motion.div
-        aria-hidden
-        animate={reduceMotion ? undefined : { y: [0, -16, 0], x: [0, 10, 0] }}
-        transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -right-20 bottom-0 -z-10 h-96 w-96 rounded-full bg-teal-200/30 blur-3xl"
+        className="pointer-events-none absolute -left-24 top-1/2 -z-10 h-72 w-72 -translate-y-1/2 rounded-full bg-[#0d3331]/12 blur-3xl"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.35] [background-image:radial-gradient(#fdba74_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+        className="pointer-events-none absolute -right-20 bottom-0 -z-10 h-64 w-64 rounded-full bg-[#062422]/10 blur-3xl"
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Centered Editorial Header */}
         <motion.div
           variants={header}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
-          className="mb-10 max-w-2xl"
+          className="mx-auto mb-8 max-w-2xl text-center"
         >
-          <motion.span
+          <motion.div
             variants={headerItem}
-            className="inline-block rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1 text-xs font-medium uppercase text-orange-600"
+            className="flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0d3331]"
           >
-            {gallery.badge}
-          </motion.span>
+            <span aria-hidden className="h-[1.5px] w-8 bg-orange-600/70" />
+            <span>{gallery.badge}</span>
+            <span aria-hidden className="h-[1.5px] w-8 bg-orange-600/70" />
+          </motion.div>
+
           <motion.h2
             variants={headerItem}
-            className="mt-3 text-3xl font-normal tracking-tight text-slate-900 sm:text-4xl"
+            className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-[#0d3331] sm:text-4xl"
           >
             {gallery.title}{" "}
-            <span className="text-orange-500">{gallery.titleHighlight}</span>
+            <span className="text-orange-600">{gallery.titleHighlight}</span>
           </motion.h2>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.35, ease: "easeOut" }}
-            style={{ originX: 0 }}
-            className="mt-3 h-0.5 w-16 rounded-full bg-orange-400"
-          />
+
           <motion.p
             variants={headerItem}
-            className="mt-3 text-sm font-normal text-slate-600"
+            className="mt-1.5 text-sm font-normal leading-relaxed text-slate-600"
           >
             {gallery.description}
           </motion.p>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((photo, idx) => (
             <motion.button
               key={photo.id}
               type="button"
               onClick={() => openPhoto(idx)}
-              initial={{ opacity: 0, y: reduceMotion ? 0 : 24, scale: 0.98 }}
+              initial={{ opacity: 0, y: reduceMotion ? 0 : 18, scale: 0.98 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{
-                duration: 0.5,
-                delay: (idx % 3) * 0.08,
+                duration: 0.45,
+                delay: (idx % 3) * 0.06,
                 ease: "easeOut",
               }}
-              className="group relative h-64 w-full cursor-pointer overflow-hidden rounded-2xl bg-slate-900 text-left shadow-sm ring-1 ring-orange-100 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-orange-900/20 hover:ring-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
+              className="group relative h-56 w-full cursor-pointer overflow-hidden rounded-2xl border border-stone-200/80 bg-[#0d3331] text-left shadow-[0_12px_28px_-20px_rgba(13,51,49,0.28)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-18px_rgba(13,51,49,0.38)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 sm:h-60"
             >
               <img
                 src={photo.image}
                 alt={photo.title}
-                className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-110"
+                className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
               />
 
-              {/* Caption overlay: text lifts slightly on hover */}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent p-4 text-white transition-transform duration-500 group-hover:-translate-y-1">
-                <p className="text-sm font-medium">{photo.title}</p>
-                <p className="flex items-center gap-1 text-xs text-amber-300">
-                  <MapPin className="h-3 w-3" />
+              {/* Caption overlay */}
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#061b1a]/90 via-[#0d3331]/45 to-transparent p-4 text-white transition-transform duration-500 group-hover:-translate-y-0.5">
+                <p className="font-serif text-base font-normal leading-snug">
+                  {photo.title}
+                </p>
+                <p className="mt-0.5 flex items-center gap-1 text-[11px] font-medium uppercase tracking-[0.08em] text-amber-200">
+                  <MapPin className="h-3 w-3 text-orange-400" />
                   {photo.location}
                 </p>
               </div>
 
-              {/* Accent line that grows on hover */}
+              {/* Bottom accent bar on hover */}
               <span
                 aria-hidden
-                className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-orange-400 to-teal-400 transition-transform duration-500 group-hover:scale-x-100"
+                className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-orange-600 transition-transform duration-500 group-hover:scale-x-100"
               />
             </motion.button>
           ))}
@@ -163,7 +158,7 @@ export default function Gallery() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closePhoto}
-            className="fixed inset-0 z-50 flex flex-col justify-between bg-slate-950/92 p-4 backdrop-blur-md sm:p-6"
+            className="fixed inset-0 z-50 flex flex-col justify-between bg-[#061b1a]/92 p-4 backdrop-blur-md sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-label={activePhoto.title}
@@ -180,7 +175,7 @@ export default function Gallery() {
                 type="button"
                 onClick={closePhoto}
                 aria-label="Close gallery preview"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-orange-500 hover:border-orange-500"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:border-orange-600 hover:bg-orange-600"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -195,12 +190,12 @@ export default function Gallery() {
                 type="button"
                 onClick={showPrev}
                 aria-label="Previous photo"
-                className="absolute left-1 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-slate-900/75 text-white shadow-lg transition hover:border-orange-400 hover:bg-orange-500 sm:left-3"
+                className="absolute left-1 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-[#0d3331]/80 text-white shadow-lg transition hover:border-orange-600 hover:bg-orange-600 sm:left-3"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
 
-              <div className="flex max-h-[70vh] w-full max-w-4xl flex-col items-center overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-2xl">
+              <div className="flex max-h-[70vh] w-full max-w-4xl flex-col items-center overflow-hidden rounded-2xl border border-white/15 bg-[#0d3331] shadow-2xl">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={activePhoto.id}
@@ -210,15 +205,17 @@ export default function Gallery() {
                     animate={{ opacity: 1, x: 0 }}
                     exit={reduceMotion ? undefined : { opacity: 0, x: -24 }}
                     transition={{ duration: 0.28, ease: "easeOut" }}
-                    className="max-h-[58vh] w-full object-contain bg-slate-950"
+                    className="max-h-[58vh] w-full bg-[#061b1a] object-contain"
                   />
                 </AnimatePresence>
 
-                <div className="flex w-full items-center justify-between gap-4 border-t border-white/10 bg-slate-900/95 px-5 py-3 text-white">
+                <div className="flex w-full items-center justify-between gap-4 border-t border-white/10 bg-[#0d3331]/95 px-5 py-3 text-white">
                   <div>
-                    <p className="text-sm font-medium">{activePhoto.title}</p>
-                    <p className="flex items-center gap-1 text-xs text-amber-300">
-                      <MapPin className="h-3.5 w-3.5" />
+                    <p className="font-serif text-base font-normal">
+                      {activePhoto.title}
+                    </p>
+                    <p className="flex items-center gap-1 text-xs text-amber-200">
+                      <MapPin className="h-3.5 w-3.5 text-orange-400" />
                       {activePhoto.location}
                     </p>
                   </div>
@@ -229,7 +226,7 @@ export default function Gallery() {
                 type="button"
                 onClick={showNext}
                 aria-label="Next photo"
-                className="absolute right-1 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-slate-900/75 text-white shadow-lg transition hover:border-orange-400 hover:bg-orange-500 sm:right-3"
+                className="absolute right-1 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-[#0d3331]/80 text-white shadow-lg transition hover:border-orange-600 hover:bg-orange-600 sm:right-3"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -248,7 +245,7 @@ export default function Gallery() {
                   aria-label={`View ${thumb.title}`}
                   className={`h-12 w-16 shrink-0 overflow-hidden rounded-lg border-2 transition ${
                     idx === activeIndex
-                      ? "scale-105 border-orange-400 opacity-100"
+                      ? "scale-105 border-orange-500 opacity-100"
                       : "border-transparent opacity-55 hover:opacity-90"
                   }`}
                 >

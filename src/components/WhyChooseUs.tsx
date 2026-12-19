@@ -23,141 +23,112 @@ export default function WhyChooseUs() {
   };
 
   const headerItem: Variants = {
-    hidden: { opacity: 0, y: reduceMotion ? 0 : 14 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
+    hidden: { opacity: 0, y: reduceMotion ? 0 : 12 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+    },
   };
 
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-teal-50/40 to-[#FFFDF9] py-10 lg:py-12">
-      {/* Background theme: soft glows + dotted texture */}
-      <motion.div
+    <section className="relative isolate overflow-hidden bg-[#FAF9F6] py-8 lg:py-10">
+      {/* Subtle dark green ambient shadows */}
+      <div
         aria-hidden
-        animate={reduceMotion ? undefined : { y: [0, 14, 0], x: [0, 10, 0] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -left-24 top-0 -z-10 h-64 w-64 rounded-full bg-teal-200/30 blur-3xl"
-      />
-      <motion.div
-        aria-hidden
-        animate={reduceMotion ? undefined : { y: [0, -14, 0], x: [0, -10, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -right-24 bottom-0 -z-10 h-72 w-72 rounded-full bg-orange-200/40 blur-3xl"
+        className="pointer-events-none absolute -left-24 top-1/2 -z-10 h-72 w-72 -translate-y-1/2 rounded-full bg-[#0d3331]/16 blur-3xl"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.35] [background-image:radial-gradient(#5eead4_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+        className="pointer-events-none absolute -right-20 bottom-0 -z-10 h-64 w-64 rounded-full bg-[#062422]/16 blur-3xl"
       />
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        {/* Text + features */}
-        <div className="space-y-4 lg:col-span-7">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:gap-7 lg:px-8">
+        {/* Left: Editorial Heading Column */}
+        <motion.div
+          variants={header}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.25 }}
+          className="space-y-2.5 lg:col-span-3"
+        >
           <motion.div
-            variants={header}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-            className="space-y-2.5"
+            variants={headerItem}
+            className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0d3331]"
           >
-            <motion.span
-              variants={headerItem}
-              className="inline-block rounded-full border border-orange-200 bg-orange-50 px-3 py-0.5 text-xs font-medium uppercase text-orange-600"
-            >
-              {data.badge}
-            </motion.span>
-            <motion.h2
-              variants={headerItem}
-              className="text-2xl font-normal tracking-tight text-slate-900 sm:text-3xl lg:whitespace-nowrap"
-            >
-              {data.title}{" "}
-              <span className="text-orange-500">{data.titleHighlight}</span>
-            </motion.h2>
-            <motion.div
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.25, ease: "easeOut" }}
-              style={{ originX: 0 }}
-              className="h-0.5 w-14 rounded-full bg-orange-400"
-            />
-            <motion.p
-              variants={headerItem}
-              className="text-sm font-normal text-slate-600"
-            >
-              {data.description}
-            </motion.p>
+            <span aria-hidden className="h-[1.5px] w-7 bg-orange-600/80" />
+            <span>{data.badge}</span>
           </motion.div>
 
-          <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
-            {data.features.map((feat, idx) => {
-              const Icon = iconMap[feat.icon] || Compass;
-              return (
-                <motion.div
-                  key={feat.id}
-                  initial={{ opacity: 0, y: reduceMotion ? 0 : 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: idx * 0.06, ease: "easeOut" }}
-                  className="group relative overflow-hidden rounded-2xl border border-teal-100 bg-white/80 p-3.5 shadow-sm backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-teal-300 hover:shadow-lg hover:shadow-teal-900/10"
-                >
-                  {/* Corner glow on hover */}
-                  <div
-                    aria-hidden
-                    className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-teal-200/0 blur-2xl transition duration-500 group-hover:bg-teal-200/60"
-                  />
+          <motion.h2
+            variants={headerItem}
+            className="font-serif text-3xl font-normal leading-[1.08] tracking-[-0.02em] text-[#0d3331] sm:text-4xl"
+          >
+            {data.title}{" "}
+            <span className="block text-orange-600">{data.titleHighlight}</span>
+          </motion.h2>
 
-                  <div className="relative mb-2.5 flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100 transition duration-300 group-hover:bg-teal-700 group-hover:text-white group-hover:ring-teal-700">
-                    <Icon className="h-5 w-5 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110" />
-                  </div>
+          <motion.p
+            variants={headerItem}
+            className="text-xs font-normal leading-relaxed text-slate-600 sm:text-[13px]"
+          >
+            {data.description}
+          </motion.p>
+        </motion.div>
 
-                  <h3 className="relative text-sm font-medium text-slate-900">
-                    {feat.title}
-                  </h3>
-                  <p className="relative mt-0.5 text-xs font-normal leading-relaxed text-slate-600">
-                    {feat.description}
-                  </p>
-
-                  {/* Accent line that grows on hover */}
-                  <span
-                    aria-hidden
-                    className="absolute inset-x-4 bottom-0 h-0.5 origin-left scale-x-0 rounded-full bg-gradient-to-r from-teal-500 to-orange-400 transition-transform duration-500 group-hover:scale-x-100"
-                  />
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Image */}
+        {/* Center: Framed Photograph with Offset Accent */}
         <motion.div
-          initial={{ opacity: 0, x: reduceMotion ? 0 : 22 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: reduceMotion ? 0 : 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative lg:col-span-5"
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="relative lg:col-span-4"
         >
-          {/* Offset accent frame behind the image */}
           <div
             aria-hidden
-            className="absolute -bottom-2.5 -right-2.5 h-full w-full rounded-3xl border-2 border-orange-300/60"
+            className="absolute -right-2.5 -top-2.5 h-28 w-28 rounded-2xl bg-[#0d3331]/85"
           />
-          <div className="group relative overflow-hidden rounded-3xl shadow-md shadow-teal-900/10">
+          <div className="group relative overflow-hidden rounded-2xl bg-white shadow-[0_20px_44px_-18px_rgba(6,36,34,0.45)]">
             <img
               src={data.image}
               alt={data.titleHighlight}
-              className="h-[320px] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              className="h-[290px] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] sm:h-[340px]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/30 via-transparent to-transparent" />
           </div>
-
-          {/* Small floating accent chip */}
-          <motion.div
-            aria-hidden
-            animate={reduceMotion ? undefined : { y: [0, -5, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -left-3 top-6 hidden h-11 w-11 items-center justify-center rounded-xl bg-orange-500 text-white shadow-md shadow-orange-500/30 sm:flex"
-          >
-            <Compass className="h-5 w-5" />
-          </motion.div>
         </motion.div>
+
+        {/* Right: Compact Feature Cards Grid */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-5">
+          {data.features.map((feat, idx) => {
+            const Icon = iconMap[feat.icon] || Compass;
+            return (
+              <motion.div
+                key={feat.id}
+                initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.4,
+                  delay: idx * 0.06,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group flex flex-col rounded-xl border border-stone-200/80 bg-white p-3.5 shadow-[0_12px_28px_-20px_rgba(13,51,49,0.32)] transition-shadow duration-300 hover:shadow-[0_18px_36px_-16px_rgba(13,51,49,0.42)]"
+              >
+                <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-lg bg-[#0d3331] text-amber-200">
+                  <Icon className="h-4 w-4" />
+                </div>
+
+                <h3 className="font-serif text-base font-normal leading-snug text-[#0d3331] transition-colors group-hover:text-orange-600">
+                  {feat.title}
+                </h3>
+
+                <p className="mt-1 line-clamp-3 text-xs font-normal leading-relaxed text-slate-600">
+                  {feat.description}
+                </p>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

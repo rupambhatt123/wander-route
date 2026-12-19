@@ -1,9 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import websiteData from "@/data/websiteData.json";
+
+type TestimonialItem = {
+  id: number | string;
+  name: string;
+  role: string;
+  review: string;
+  image?: string;
+};
+
+type TestimonialsVariantData = {
+  badge: string;
+  title: string;
+  titleHighlight: string;
+  description?: string;
+  items: TestimonialItem[];
+};
 
 function getInitials(name: string) {
   return name
@@ -15,204 +31,206 @@ function getInitials(name: string) {
 }
 
 export default function Testimonials() {
-  const data =
-    websiteData.categories.TravelBlog.sections.Testimonials.variants
-      .WanderTestimonials1;
+  const data = websiteData.categories.TravelBlog.sections.Testimonials.variants
+    .WanderTestimonials1 as TestimonialsVariantData;
   const reduceMotion = useReducedMotion();
-  const [mobileIndex, setMobileIndex] = useState(0);
 
-  const maxMobileIndex = Math.max(0, data.items.length - 1);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [itemsPerView, setItemsPerView] = useState(3);
+
+  useEffect(() => {
+    const updateView = () => {
+      if (window.innerWidth < 640) {
+        setItemsPerView(1);
+      } else if (window.innerWidth < 1024) {
+        setItemsPerView(2);
+      } else {
+        setItemsPerView(3);
+      }
+    };
+
+    updateView();
+    window.addEventListener("resize", updateView);
+    return () => window.removeEventListener("resize", updateView);
+  }, []);
+
+  const maxIndex = Math.max(0, data.items.length - itemsPerView);
+
+  useEffect(() => {
+    if (currentIndex > maxIndex) {
+      setCurrentIndex(maxIndex);
+    }
+  }, [currentIndex, maxIndex]);
 
   const handlePrev = () => {
-    setMobileIndex((prev) => Math.max(0, prev - 1));
+    setCurrentIndex((prev) => Math.max(0, prev - 1));
   };
 
   const handleNext = () => {
-    setMobileIndex((prev) => Math.min(maxMobileIndex, prev + 1));
+    setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
   };
 
   const header: Variants = {
     hidden: {},
-    show: { transition: { staggerChildren: 0.1 } },
+    show: { transition: { staggerChildren: 0.08 } },
   };
 
   const headerItem: Variants = {
-    hidden: { opacity: 0, y: reduceMotion ? 0 : 16 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+    hidden: { opacity: 0, y: reduceMotion ? 0 : 12 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+    },
   };
 
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-orange-50/50 to-[#FFFDF9] py-20">
-      {/* Background theme: soft glows + dotted texture */}
-      <motion.div
+    <section className="relative isolate overflow-hidden bg-[#FAF9F6] py-10 lg:py-12">
+      {/* Subtle dark green ambient shadows */}
+      <div
         aria-hidden
-        animate={reduceMotion ? undefined : { y: [0, 16, 0], x: [0, 10, 0] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -left-20 top-0 -z-10 h-80 w-80 rounded-full bg-orange-200/40 blur-3xl"
-      />
-      <motion.div
-        aria-hidden
-        animate={reduceMotion ? undefined : { y: [0, -16, 0], x: [0, -10, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -right-20 bottom-0 -z-10 h-96 w-96 rounded-full bg-teal-200/30 blur-3xl"
+        className="pointer-events-none absolute -left-24 top-1/2 -z-10 h-72 w-72 -translate-y-1/2 rounded-full bg-[#0d3331]/14 blur-3xl"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.35] [background-image:radial-gradient(#fdba74_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
-      />
-
-      {/* Large decorative quote mark */}
-      <Quote
-        aria-hidden
-        className="pointer-events-none absolute right-8 top-10 -z-10 hidden h-40 w-40 rotate-180 text-orange-200/40 lg:block"
+        className="pointer-events-none absolute -right-20 bottom-0 -z-10 h-64 w-64 rounded-full bg-[#062422]/12 blur-3xl"
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Centered Editorial Header */}
         <motion.div
           variants={header}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
-          className="mb-12 max-w-2xl"
+          className="mx-auto max-w-2xl text-center"
         >
-          <motion.span
+          <motion.div
             variants={headerItem}
-            className="inline-block rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1 text-xs font-medium uppercase text-teal-800"
+            className="flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0d3331]"
           >
-            {data.badge}
-          </motion.span>
+            <span aria-hidden className="h-[1.5px] w-8 bg-orange-600/70" />
+            <span>{data.badge}</span>
+            <span aria-hidden className="h-[1.5px] w-8 bg-orange-600/70" />
+          </motion.div>
+
           <motion.h2
             variants={headerItem}
-            className="mt-3 text-3xl font-normal tracking-tight text-slate-900 sm:text-4xl"
+            className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-[#0d3331] sm:text-4xl"
           >
             {data.title}{" "}
-            <span className="text-orange-500">{data.titleHighlight}</span>
+            <span className="text-orange-600">{data.titleHighlight}</span>
           </motion.h2>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.35, ease: "easeOut" }}
-            style={{ originX: 0 }}
-            className="mt-3 h-0.5 w-16 rounded-full bg-orange-400"
-          />
+
+          {data.description && (
+            <motion.p
+              variants={headerItem}
+              className="mt-1.5 text-sm font-normal leading-relaxed text-slate-600"
+            >
+              {data.description}
+            </motion.p>
+          )}
         </motion.div>
 
-        {/* Phone View: 1 card + arrow slider */}
-        <div className="md:hidden">
-          <div className="overflow-hidden py-1">
-            <div
-              className="flex transition-transform duration-500 ease-out"
-              style={{ transform: `translateX(-${mobileIndex * 100}%)` }}
-            >
-              {data.items.map((t) => (
-                <div key={t.id} className="w-full shrink-0 px-0.5">
-                  <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-amber-200/70 bg-white/85 p-6 shadow-sm backdrop-blur-sm">
-                    <div className="relative">
-                      <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-orange-500 ring-1 ring-orange-100">
-                        <Quote className="h-5 w-5" />
-                      </div>
-                      <p className="text-sm font-normal leading-relaxed text-slate-700">
-                        “{t.review}”
-                      </p>
+        {/* Reference-style Carousel Track */}
+        <div className="mt-8 overflow-hidden py-1">
+          <div
+            className="flex transition-transform duration-500 ease-out"
+            style={{
+              transform: `translateX(-${(currentIndex * 100) / itemsPerView}%)`,
+            }}
+          >
+            {data.items.map((t) => (
+              <div
+                key={t.id}
+                className="shrink-0 px-2.5"
+                style={{ width: `${100 / itemsPerView}%` }}
+              >
+                <article className="group relative flex h-full flex-col justify-between rounded-2xl border border-stone-200/90 border-l-[3px] border-l-[#0d3331] bg-white p-5 shadow-[0_14px_32px_-22px_rgba(13,51,49,0.3)] transition-shadow duration-300 hover:shadow-[0_20px_42px_-18px_rgba(13,51,49,0.42)]">
+                  <div>
+                    <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-[#0d3331]/8 text-[#0d3331]">
+                      <Quote className="h-4 w-4" />
                     </div>
 
-                    <div className="relative mt-5 flex items-center gap-3 border-t border-amber-200/60 pt-4">
+                    <p className="text-[13px] font-normal leading-relaxed text-slate-700 sm:text-sm">
+                      &ldquo;{t.review}&rdquo;
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex items-center gap-3 border-t border-stone-100 pt-4">
+                    {t.image ? (
+                      <img
+                        src={t.image}
+                        alt={t.name}
+                        className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-stone-200"
+                      />
+                    ) : (
                       <span
                         aria-hidden
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-700 text-xs font-medium text-white ring-2 ring-teal-100"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0d3331] text-xs font-medium text-amber-100"
                       >
                         {getInitials(t.name)}
                       </span>
-                      <div>
-                        <p className="text-sm font-medium text-slate-900">
-                          {t.name}
-                        </p>
-                        <p className="text-xs font-normal text-teal-700">
-                          {t.role}
-                        </p>
-                      </div>
+                    )}
+
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium text-[#0d3331]">
+                        {t.name}
+                      </p>
+                      <p className="truncate text-[11px] font-semibold uppercase tracking-[0.06em] text-orange-600">
+                        {t.role}
+                      </p>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                </article>
+              </div>
+            ))}
           </div>
-
-          {data.items.length > 1 && (
-            <div className="mt-4 flex items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={handlePrev}
-                disabled={mobileIndex === 0}
-                aria-label="Previous testimonial"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-orange-200 bg-white text-slate-700 shadow-sm transition hover:border-orange-500 hover:bg-orange-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <span className="text-xs font-medium text-slate-600">
-                {mobileIndex + 1} / {data.items.length}
-              </span>
-              <button
-                type="button"
-                onClick={handleNext}
-                disabled={mobileIndex >= maxMobileIndex}
-                aria-label="Next testimonial"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-orange-200 bg-white text-slate-700 shadow-sm transition hover:border-orange-500 hover:bg-orange-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          )}
         </div>
 
-        {/* Desktop & Tablet Grid */}
-        <div className="hidden gap-6 md:grid md:grid-cols-3">
-          {data.items.map((t, idx) => (
-            <motion.div
-              key={t.id}
-              initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: idx * 0.1, ease: "easeOut" }}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-amber-200/70 bg-white/85 p-6 shadow-sm backdrop-blur-sm transition duration-300 hover:-translate-y-2 hover:border-orange-300 hover:shadow-2xl hover:shadow-orange-900/10"
+        {/* Bottom Circular Arrows + Pagination Dots */}
+        {data.items.length > itemsPerView && (
+          <div className="mt-6 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={handlePrev}
+              disabled={currentIndex === 0}
+              aria-label="Previous testimonial"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-300 bg-white text-[#0d3331] transition-colors hover:border-[#0d3331] hover:bg-[#0d3331] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {/* Corner glow on hover */}
-              <div
-                aria-hidden
-                className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-orange-200/0 blur-2xl transition duration-500 group-hover:bg-orange-200/60"
-              />
+              <ChevronLeft className="h-4 w-4" />
+            </button>
 
-              <div className="relative">
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-orange-500 ring-1 ring-orange-100 transition duration-300 group-hover:bg-orange-500 group-hover:text-white group-hover:ring-orange-500">
-                  <Quote className="h-5 w-5 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110" />
-                </div>
-                <p className="text-sm font-normal leading-relaxed text-slate-700">
-                  “{t.review}”
-                </p>
-              </div>
+            <div className="flex items-center gap-1.5">
+              {Array.from({ length: maxIndex + 1 }).map((_, dotIdx) => {
+                const isActive = dotIdx === currentIndex;
+                return (
+                  <button
+                    key={dotIdx}
+                    type="button"
+                    onClick={() => setCurrentIndex(dotIdx)}
+                    aria-label={`Go to slide ${dotIdx + 1}`}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      isActive
+                        ? "w-6 bg-orange-600"
+                        : "w-1.5 bg-stone-300 hover:bg-[#0d3331]/50"
+                    }`}
+                  />
+                );
+              })}
+            </div>
 
-              <div className="relative mt-5 flex items-center gap-3 border-t border-amber-200/60 pt-4">
-                <span
-                  aria-hidden
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-700 text-xs font-medium text-white ring-2 ring-teal-100"
-                >
-                  {getInitials(t.name)}
-                </span>
-                <div>
-                  <p className="text-sm font-medium text-slate-900">{t.name}</p>
-                  <p className="text-xs font-normal text-teal-700">{t.role}</p>
-                </div>
-              </div>
-
-              {/* Accent line that grows on hover */}
-              <span
-                aria-hidden
-                className="absolute inset-x-6 bottom-0 h-0.5 origin-left scale-x-0 rounded-full bg-gradient-to-r from-orange-400 to-teal-500 transition-transform duration-500 group-hover:scale-x-100"
-              />
-            </motion.div>
-          ))}
-        </div>
+            <button
+              type="button"
+              onClick={handleNext}
+              disabled={currentIndex >= maxIndex}
+              aria-label="Next testimonial"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-300 bg-white text-[#0d3331] transition-colors hover:border-[#0d3331] hover:bg-[#0d3331] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

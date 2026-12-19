@@ -1,16 +1,16 @@
 {
-  "common": {
-    "siteName": "Wander Route",
-    "tagline": "FOREIGN TRAVEL BLOG",
-    "phone": "+1 000 000 000",
-    "email": "hello@xyz.com",
-    "address": "548 Market St, Suite 41200, San Francisco, CA 94104, USA",
-    "socialLinks": {
-      "youtube": "https://youtube.com",
-      "instagram": "https://instagram.com",
-      "whatsapp": "https://whatsapp.com"
-    }
-  },
+ "common": {
+  "siteName": "Wander Route",
+  "tagline": "FOREIGN TRAVEL BLOG",
+  "phone": "+1 000 000 000",
+  "email": "hello@xyz.com",
+  "address": "548 Market St, Suite 41200, San Francisco, CA 94104, USA",
+  "socialLinks": {
+    "youtube": "https://youtube.com",
+    "instagram": "https://instagram.com",
+    "whatsapp": "https://wa.me/"
+  }
+},
   "categories": {
     "TravelBlog": {
       "templateComponents": {
@@ -25,6 +25,7 @@
               "components": [
                 { "key": "Banner", "component": "WanderBanner1" },
                 { "key": "About", "component": "WanderAbout1" },
+                { "key": "Stats", "component": "WanderStats1" },
                 { "key": "Destinations", "component": "WanderDestinations1" },
                 { "key": "WhyChooseUs", "component": "WanderWhyChooseUs1" },
                 { "key": "Blog", "component": "WanderBlog1" },
@@ -99,7 +100,7 @@
         "Header": {
           "variants": {
             "WanderHeader1": {
-              "logo": "/l.png",
+              "logo": "/logo2.webp",
               "navLinks": [
                 { "title": "Home", "path": "/" },
                 { "title": "About", "path": "/about" },
@@ -108,13 +109,13 @@
                   "path": "/destinations",
                   "children": [
                     { "title": "Kyoto, Japan", "path": "/destinations/kyoto-japan" },
-                    { "title": "Interlaken, Switzerland", "path": "/destinations/kyoto-japan" },
-                    { "title": "Amalfi Coast, Italy", "path": "/destinations/kyoto-japan" },
-                    { "title": "Santorini, Greece", "path": "/destinations/kyoto-japan" },
-                    { "title": "Ubud, Indonesia", "path": "/destinations/kyoto-japan" },
-                    { "title": "Reykjavik, Iceland", "path": "/destinations/kyoto-japan" },
-                    { "title": "Paris, France", "path": "/destinations/kyoto-japan" },
-                    { "title": "Cappadocia, Turkey", "path": "/destinations/kyoto-japan" }
+                    { "title": "Interlaken, Switzerland", "path": "/destinations/interlaken-switzerland" },
+                    { "title": "Amalfi Coast, Italy", "path": "/destinations/amalfi-coast-italy" },
+                    { "title": "Santorini, Greece", "path": "/destinations/santorini-greece" },
+                    { "title": "Ubud, Indonesia", "path": "/destinations/ubud-bali" },
+                    { "title": "Reykjavik, Iceland", "path": "/destinations/reykjavik-iceland" },
+                    { "title": "Paris, France", "path": "/destinations/paris-france" },
+                    { "title": "Cappadocia, Turkey", "path": "/destinations/cappadocia-turkey" }
                   ]
                 },
                 { "title": "Blog", "path": "/blog" },
@@ -188,6 +189,7 @@
               "titleLine2": "& Honest Guides",
               "description": " ",
               "backgroundImage": "/s1.webp",
+              "backgroundVideo": "/download.mp4",
               "buttons": [
                 { "label": "READ STORIES", "href": "/blog" },
                 { "label": "EXPLORE DESTINATIONS", "href": "/destinations" }
@@ -207,10 +209,45 @@
                 "Verified transit & rail/ferry route breakdowns",
                 "Real daily cost estimates in local & USD terms",
                 "Quiet viewpoints and neighborhood walks beyond tourist traps"
+              
               ],
-              "image": "/p3.webp",
+              "image": "/turkey.webp",
               "experienceYears": "8+ Countries",
-              "experienceLabel": "Featured Regions"
+              "experienceLabel": "Featured Regions",
+              "ctaLabel": "More About Us",
+              "ctaHref": "/about"
+            }
+          }
+        },
+        "Stats": {
+          "variants": {
+            "WanderStats1": {
+              "items": [
+                {
+                  "value": 120,
+                  "suffix": "+",
+                  "prefix": "",
+                  "label": "Verified Route Guides"
+                },
+                {
+                  "value": 24,
+                  "suffix": "",
+                  "prefix": "",
+                  "label": "Countries Explored"
+                },
+                {
+                  "value": 480,
+                  "suffix": "+",
+                  "prefix": "",
+                  "label": "Rail & Ferry Segments Mapped"
+                },
+                {
+                  "value": 98,
+                  "suffix": "%",
+                  "prefix": "",
+                  "label": "Budget Accuracy Rate"
+                }
+              ]
             }
           }
         },
@@ -220,72 +257,11 @@
               "badge": "OUR DESTINATIONS",
               "title": "Signature International",
               "titleHighlight": "Destinations",
-              "description": "Browse 8 handpicked international destinations with seasonal tips, currencies, and daily budgets.",
+              "description": "Browse 9 handpicked international destinations with seasonal tips, currencies, and daily budgets.",
               "cardCtaText": "Explore Guide →",
-              "backLinkText": "← All Foreign Destinations",
-              "detailPage": {
-                "bannerSuffix": "Guide",
-                "statsLabels": {
-                  "bestSeason": "Best Season",
-                  "dailyBudget": "Daily Budget",
-                  "currency": "Currency"
-                },
-                "highlightsSection": {
-                  "titlePrefix": "Key Highlights in"
-                },
-                "itinerarySection": {
-                  "titlePrefix": "Suggested",
-                  "titleHighlight": "3-Day Route"
-                },
-                "budgetSection": {
-                  "title": "Estimated Daily Budget"
-                },
-                "staySection": {
-                  "title": "Best Areas to Stay"
-                },
-                "gettingAroundSection": {
-                  "title": "Getting Around"
-                },
-                "localFoodSection": {
-                  "title": "Local Food Notes"
-                },
-                "packingSection": {
-                  "title": "Quick Packing List"
-                },
-                "travelTipsSection": {
-                  "title": "Practical Travel Tips"
-                },
-                "relatedSection": {
-                  "titlePrefix": "Travel Stories From"
-                },
-                "sidebar": {
-                  "jumpHeading": "On This Guide",
-                  "jumpLinks": [
-                    { "label": "Overview", "href": "#overview" },
-                    { "label": "Highlights", "href": "#highlights" },
-                    { "label": "3-Day Plan", "href": "#itinerary" },
-                    { "label": "Budget Split", "href": "#budget" },
-                    { "label": "Where to Stay", "href": "#stay" },
-                    { "label": "Getting Around", "href": "#getting-around" },
-                    { "label": "Packing & Tips", "href": "#tips" },
-                    { "label": "Travel Stories", "href": "#stories" }
-                  ],
-                  "snapshotHeading": "Trip Snapshot",
-                  "snapshotLabels": {
-                    "region": "Region",
-                    "bestSeason": "Best Season",
-                    "dailyBudget": "Daily Budget",
-                    "currency": "Currency"
-                  },
-                  "cta": {
-                    "badge": "Need Route Help?",
-                    "titlePrefix": "Planning a custom",
-                    "titleSuffix": "itinerary?",
-                    "description": "Ask about rail passes, seasonal pacing, or budget tweaks for your dates.",
-                    "buttonText": "Ask Our Editorial Desk"
-                  }
-                }
-              },
+              "ctaLabel": "View All Destinations",
+              "ctaHref": "/destinations",
+              "backLinkText": "",
               "items": [
                 {
                   "slug": "kyoto-japan",
@@ -306,16 +282,6 @@
                     "Evening stroll along Pontocho Alley & Kamogawa River",
                     "Golden Pavilion (Kinkaku-ji) morning reflections"
                   ],
-                  "quickJumpLinks": [
-                    { "label": "Overview", "href": "#overview" },
-                    { "label": "Highlights", "href": "#highlights" },
-                    { "label": "3-Day Plan", "href": "#itinerary" },
-                    { "label": "Budget Split", "href": "#budget" },
-                    { "label": "Where to Stay", "href": "#stay" },
-                    { "label": "Getting Around", "href": "#getting-around" },
-                    { "label": "Packing & Tips", "href": "#tips" },
-                    { "label": "Travel Stories", "href": "#stories" }
-                  ],
                   "itinerary": [
                     {
                       "day": "Day 1",
@@ -332,52 +298,6 @@
                       "title": "Matcha & Local Markets",
                       "details": "Breakfast at Nishiki Market, half-day rail trip to Uji for tea tasting, and relaxed river walk wrap-up."
                     }
-                  ],
-                  "budgetBreakdown": [
-                    { "item": "Stay (Boutique / Business Hotel)", "cost": "$55–$75 / night" },
-                    { "item": "Local Transit (IC Card + JR)", "cost": "$8–$12 / day" },
-                    { "item": "Food (Ramen, Matcha, Markets)", "cost": "$25–$35 / day" },
-                    { "item": "Shrine & Garden Entries", "cost": "$7–$12 / day" }
-                  ],
-                  "whereToStay": [
-                    {
-                      "area": "Kyoto Station",
-                      "bestFor": "First-timers & day trips",
-                      "note": "Fastest access to Shinkansen, Nara, Uji, and airport rail links."
-                    },
-                    {
-                      "area": "Kawaramachi / Gion",
-                      "bestFor": "Cafes & night walks",
-                      "note": "Walkable to Nishiki Market, Kamogawa River, and historic alleys."
-                    },
-                    {
-                      "area": "Arashiyama",
-                      "bestFor": "Quiet mornings",
-                      "note": "Peaceful riverside stays close to bamboo paths and mountain views."
-                    }
-                  ],
-                  "gettingAround": [
-                    "ICOCA / Suica IC card for buses, subways, and convenience stores",
-                    "JR lines for regional stops like Nara, Fushimi Inari & Uji",
-                    "Morning buses fill up fast—use subway + walking where possible",
-                    "Comfortable walking shoes for gravel shrine paths & stone steps"
-                  ],
-                  "localFood": [
-                    "Stone-ground Uji matcha parfaits & soft serve",
-                    "Warm yuba (tofu skin) lunch sets near Kiyomizu-dera",
-                    "Hand-cut soba & yuzu ramen in quiet side alleys",
-                    "Nishiki Market skewers, sesame mochi & roasted tea"
-                  ],
-                  "packingTips": [
-                    "Compact coin pouch (small shrines & buses still prefer cash)",
-                    "Slip-on socks for temple interiors where shoes come off",
-                    "Light rain jacket or foldable umbrella for sudden showers",
-                    "Power bank for offline maps & transit timings"
-                  ],
-                  "travelTips": [
-                    "Visit Fushimi Inari and Arashiyama before 7:30 AM for calm photos.",
-                    "Reserve Shinkansen seat E (Tokyo → Kyoto) for possible Mt. Fuji views.",
-                    "Keep voices low in Gion residential lanes and follow photo-zone signs."
                   ]
                 },
                 {
@@ -401,6 +321,17 @@
                   "dailyBudget": "$140–$190/day",
                   "image": "/italy.jpg",
                   "summary": "Cliffside coastal ferries, lemon groves, and pastel villages."
+                },
+                {
+                  "slug": "lisbon-porto-coast",
+                  "name": "Lisbon & Porto",
+                  "country": "Portugal",
+                  "region": "Europe",
+                  "bestSeason": "May to October",
+                  "currency": "EUR (€)",
+                  "dailyBudget": "$125/day",
+                  "image": "/d3.webp",
+                  "summary": "Tram rides, tiled viewpoints, Atlantic cliffs, and slow harbor dinners across northern and central Portugal."
                 },
                 {
                   "slug": "santorini-greece",
@@ -553,7 +484,9 @@
               "title": "International Guides &",
               "titleHighlight": "Field Notes",
               "description": "Step-by-step itineraries, rail tips, and food trails from across the globe.",
-              "backLinkText": "← Back to All Stories",
+              "ctaLabel": "View Full Blogs",
+              "ctaHref": "/blog",
+              "backLinkText": " ",
               "detailPage": {
                 "breadcrumbCurrentLabel": "Blog Detail",
                 "metaLabels": {
@@ -607,7 +540,7 @@
                   "category": "Asia",
                   "destinationSlug": "kyoto-japan",
                   "location": "Kyoto, Japan",
-                  "readTime": " ",
+                  "readTime": "6 min read",
                   "date": "Dec 08, 2026",
                   "bestTime": "5:45 AM – 8:30 AM",
                   "budget": "$35/day (Transit + Food)",
@@ -981,23 +914,42 @@
         "FAQ": {
           "variants": {
             "WanderFAQ1": {
-              "badge": "TRAVEL FAQ",
+              "badge": "FAQ",
               "title": "Frequently Asked",
               "titleHighlight": "Questions",
-              "description": "Quick answers about itineraries, budgets, and planning international trips.",
-              "sidebarImage": "/japan1.webp",
+              "description": "Answers to common questions about routes, transit passes, budgets, and field notes.",
               "items": [
                 {
-                  "question": "How are the daily budgets on Wander Route calculated?",
-                  "answer": "Estimates cover mid-range stays, local transit or passes, daily meals, and typical entry fees—excluding international flights."
+                  "question": "How do you pick the best season for each destination?",
+                  "answer": "We prioritize shoulder months and clear transit windows so you get calmer trails, reliable ferries, and practical daylight hours."
                 },
                 {
-                  "question": "Are these guides better for solo travelers, couples, or small groups?",
-                  "answer": "All itineraries are written with flexible pacing that works well for solo travelers, couples, and friends."
+                  "question": "Are the daily budgets based on solo or group travel?",
+                  "answer": "Most estimates reflect a realistic per-person baseline covering local transit, casual meals, and core entry fees before luxury upgrades."
                 },
                 {
-                  "question": "Can I suggest a foreign destination or city guide?",
-                  "answer": "Yes! Use the contact page to share destinations or route topics you want covered next."
+                  "question": "Can I follow these itineraries without renting a car?",
+                  "answer": "Yes, our guides highlight regional rail lines, coastal ferries, and walkable loops wherever public transit is dependable."
+                },
+                {
+                  "question": "How often are the route notes and transport tips updated?",
+                  "answer": "We review schedules, pass rules, and seasonal advisories whenever major rail or ferry changes are announced."
+                },
+                {
+                  "question": "Do you include backup plans for bad weather or cancellations?",
+                  "answer": "Yes, each walkthrough suggests flexible indoor stops, alternate rail connections, or extra buffer mornings where weather shifts easily."
+                },
+                {
+                  "question": "How should I handle cash versus cards in smaller towns?",
+                  "answer": "Cards work for major stations and stays, while small ferries, rural buses, and local bakeries still favor a light cash reserve."
+                },
+                {
+                  "question": "Are the destination guides meant for first-time visitors?",
+                  "answer": "They are structured for clear pacing—combining essential landmarks with calmer neighborhood walks so first-timers do not burn out."
+                },
+                {
+                  "question": "Can I link a travel story directly to its full destination hub?",
+                  "answer": "Yes, each field note connects to its corresponding destination page so you can check multi-day routes and stay areas in one place."
                 }
               ]
             }
@@ -1030,6 +982,27 @@
                   "role": "Coastal & Island Traveler",
                   "review": "Loved the ferry and hike pacing notes for coastal trips—practical, calm, and easy to follow.",
                   "rating": 5
+                },
+                {
+                  "id": 4,
+                  "name": "Kabir Sen",
+                  "role": "Backpacker & Hiker",
+                  "review": "The weather backup notes and trail start times kept our mountain days safe and unhurried.",
+                  "rating": 5
+                },
+                {
+                  "id": 5,
+                  "name": "Meera Kulkarni",
+                  "role": "Slow Travel Reader",
+                  "review": "Neighborhood cafe picks and walkable loops gave us a much deeper feel for the cities than standard lists.",
+                  "rating": 5
+                },
+                {
+                  "id": 6,
+                  "name": "Rohan Chatterjee",
+                  "role": "Budget Planner",
+                  "review": "Carry-on checklists and transit pass comparisons helped us cut extra fees without giving up comfort.",
+                  "rating": 5
                 }
               ]
             }
@@ -1038,11 +1011,13 @@
         "Quote": {
           "variants": {
             "WanderQuote1": {
-              "badge": "TRIP NOTES & INQUIRIES",
-              "title": "Planning Your Next Foreign Trip?",
-              "description": "Share your destination ideas, travel month, or route questions and get helpful itinerary pointers.",
-              "ctaText": "Go to Contact Page",
-              "ctaHref": "/contact"
+              "badge": "PLAN YOUR TRIP",
+              "title": "Ready to Map",
+              "titleHighlight": "Your Next Journey?",
+              "description": "Discover hand-picked itineraries, rail tips, and hidden trails around the world.",
+              "ctaText": "Get in Touch",
+              "ctaHref": "/contact",
+              "backgroundImage": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=1920"
             }
           }
         },
