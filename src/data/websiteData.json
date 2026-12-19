@@ -251,7 +251,7 @@
             }
           }
         },
-        "Destinations": {
+"Destinations": {
           "variants": {
             "WanderDestinations1": {
               "badge": "OUR DESTINATIONS",
@@ -268,6 +268,7 @@
                   "name": "Kyoto, Japan",
                   "country": "Japan",
                   "region": "Asia",
+                  "flagImage": "/flag1.webp",
                   "bestSeason": "Mar–May & Oct–Nov",
                   "currency": "JPY (¥)",
                   "dailyBudget": "$95–$130/day",
@@ -305,6 +306,7 @@
                   "name": "Interlaken, Switzerland",
                   "country": "Switzerland",
                   "region": "Europe",
+                  "flagImage": "/flag2.webp",
                   "bestSeason": "Jun–Sep & Dec–Feb",
                   "currency": "CHF",
                   "dailyBudget": "$160–$220/day",
@@ -316,6 +318,7 @@
                   "name": "Amalfi Coast, Italy",
                   "country": "Italy",
                   "region": "Europe",
+                  "flagImage": "/flag3.webp",
                   "bestSeason": "May–Jun & Sep–Oct",
                   "currency": "EUR (€)",
                   "dailyBudget": "$140–$190/day",
@@ -327,6 +330,7 @@
                   "name": "Lisbon & Porto",
                   "country": "Portugal",
                   "region": "Europe",
+                  "flagImage": "/flag4.webp",
                   "bestSeason": "May to October",
                   "currency": "EUR (€)",
                   "dailyBudget": "$125/day",
@@ -338,6 +342,7 @@
                   "name": "Santorini, Greece",
                   "country": "Greece",
                   "region": "Island Escapes",
+                  "flagImage": "/flag5.webp",
                   "bestSeason": "Apr–Jun & Sep–Oct",
                   "currency": "EUR (€)",
                   "dailyBudget": "$130–$180/day",
@@ -349,6 +354,7 @@
                   "name": "Ubud & Nusa Penida, Indonesia",
                   "country": "Indonesia",
                   "region": "Asia",
+                  "flagImage": "/flag6.webp",
                   "bestSeason": "Apr–Oct",
                   "currency": "IDR (Rp)",
                   "dailyBudget": "$55–$85/day",
@@ -360,28 +366,20 @@
                   "name": "Reykjavik & South Coast, Iceland",
                   "country": "Iceland",
                   "region": "Europe",
+                  "flagImage": "/flag7.webp",
                   "bestSeason": "Sep–Mar & Jun–Aug",
                   "currency": "ISK",
                   "dailyBudget": "$170–$230/day",
                   "image": "/s1.webp",
                   "summary": "Waterfalls, black sand beaches, geothermal baths, and northern skies."
                 },
-                {
-                  "slug": "paris-france",
-                  "name": "Paris, France",
-                  "country": "France",
-                  "region": "Europe",
-                  "bestSeason": "Apr–Jun & Sep–Nov",
-                  "currency": "EUR (€)",
-                  "dailyBudget": "$135–$185/day",
-                  "image": "/d3.webp",
-                  "summary": "Riverside bookstalls, bakery mornings, and neighborhood walks."
-                },
+            
                 {
                   "slug": "cappadocia-turkey",
                   "name": "Cappadocia, Turkey",
                   "country": "Turkey",
                   "region": "Asia",
+                  "flagImage": "/flag8.webp",
                   "bestSeason": "Apr–Jun & Sep–Oct",
                   "currency": "TRY (₺)",
                   "dailyBudget": "$75–$115/day",
@@ -392,11 +390,13 @@
             }
           }
         },
+
+        
         "WhyChooseUs": {
           "variants": {
             "WanderWhyChooseUs1": {
               "badge": "WHY READ WANDER ROUTE",
-              "title": "Built for Stress-Free",
+              "title": "Built for Relax",
               "titleHighlight": "International Planning",
               "description": "No generic copy-paste lists—just clear routes, honest trade-offs, and realistic timing.",
               "image": "/p1.webp",
@@ -1017,7 +1017,7 @@
               "description": "Discover hand-picked itineraries, rail tips, and hidden trails around the world.",
               "ctaText": "Get in Touch",
               "ctaHref": "/contact",
-              "backgroundImage": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=1920"
+              "backgroundImage": "/turkey.webp"
             }
           }
         },
